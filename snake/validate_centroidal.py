@@ -27,7 +27,7 @@ def run(version='current',seed=0,seconds=175,outdir=None):
         last=latched
         error=s.d.qpos[:3]-[0,0,1];maxp=max(maxp,float(np.linalg.norm(error)))
         gap=float(np.linalg.norm(np.diff(s.d.site_xpos[s.dock_sites],axis=0)))
-        clear=min(clear,float(np.linalg.norm(np.diff(s.prop_centers(),axis=0))-.12446))
+        clear=min(clear,float(np.linalg.norm(np.diff(s.prop_centers(),axis=0))-s.spin_config['prop_diameter_m']))
         max_torque=max(max_torque,float(abs(s.drive.motor_torque).max()))
         if hasattr(s,'centroidal'):
             peak_h=max(peak_h,float(np.linalg.norm(s.centroidal.h-s.centroidal.hrotor)))

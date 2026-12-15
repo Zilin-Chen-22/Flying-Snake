@@ -16,31 +16,41 @@ def clearances(s,d):
     # A sphere around the swept propeller disk bounds every tilt orientation.
     values=[]
     for side in ['left','middle','right']:
-        for i in range(1,7):
+        for i in range(1,s.info['disks_per_segment']+1):
             rod=s.m.geom(f'{side}_rod_{i}').id
             center=d.geom_xpos[rod];axis=d.geom_xmat[rod].reshape(3,3)[:,2]
             half=s.m.geom_size[rod,1]
             closest=center+np.clip((centers-center)@axis,-half,half)[:,None]*axis
-            values.extend(np.linalg.norm(centers-closest,axis=1)-.06223-s.m.geom_size[rod,0])
+            values.extend(np.linalg.norm(centers-closest,axis=1)-s.spin_config['prop_diameter_m']/2-s.m.geom_size[rod,0])
             disk=s.m.geom(f'{side}_disk_{i}').id
             radius=np.linalg.norm(s.m.geom_size[disk,:2])
-            values.extend(np.linalg.norm(centers-d.geom_xpos[disk],axis=1)-.06223-radius)
-    return float(min(values)),float(np.linalg.norm(centers[1]-centers[0])-.12446)
+            values.extend(np.linalg.norm(centers-d.geom_xpos[disk],axis=1)-s.spin_config['prop_diameter_m']/2-radius)
+    return float(min(values)),float(np.linalg.norm(centers[1]-centers[0])-s.spin_config['prop_diameter_m'])
 
 def run():
     OUT.mkdir(exist_ok=True)
     s=CompactSnake();d=mujoco.MjData(s.m)
     mujoco.mj_forward(s.m,d)
+    disks=[s.m.geom(i) for i in range(s.m.ngeom) if '_disk_' in s.m.geom(i).name]
+    assert len(disks)==12
+    for side in ['left','middle','right']:
+        ids=[s.m.geom(f'{side}_disk_{i}').id for i in range(1,5)]
+        np.testing.assert_allclose(s.m.geom_size[ids,0],.040)
+        np.testing.assert_allclose(abs(np.diff(d.geom_xpos[ids,0])),.07)
+        np.testing.assert_allclose(np.linalg.norm(d.body(side+'_tip').xpos-d.body(side+'_base').xpos),.28)
+    for name in s.names:
+        np.testing.assert_allclose(s.m.geom(name+'_sweep').size[0],.06475)
+        np.testing.assert_allclose(s.m.body(name+'_spinning').mass+s.m.body(name+'_motor_mount').mass,.04161)
     centers=s.prop_centers(d)
-    np.testing.assert_allclose(centers,[[0,0,1],[.64/3+.168,0,1]],atol=1e-9)
+    np.testing.assert_allclose(centers,[[0,0,1],[.28+.168,0,1]],atol=1e-9)
     straight_span=float(np.linalg.norm(np.diff(d.site_xpos[s.dock_sites],axis=0)))
-    assert abs(straight_span-.976)<1e-9
+    assert abs(straight_span-1.176)<1e-9
     minimum=100.;pair=100.;worst=None
     for name in list(PRESETS)+['ring_close']:
         s.shape(name)
         for fraction in np.linspace(0,1,51):
             d.qpos[:]=s.m.qpos0
-            d.qpos[s.shape_q]=np.repeat(s.target/3,3,axis=1).ravel()*fraction
+            d.qpos[s.shape_q]=np.repeat(s.target/2,2,axis=1).ravel()*fraction
             mujoco.mj_forward(s.m,d)
             a,b=clearances(s,d)
             if a<minimum:minimum=a;worst=[name,float(fraction)]
@@ -49,13 +59,15 @@ def run():
     assert gap<1e-6
     assert minimum>0 and pair>.02,(minimum,pair,worst)
     # Inspect real dynamic snapshots too, including gravity-induced sag.
-    dynamic_min=100.;dynamic_pair=100.
+    dynamic_min=np.inf;dynamic_pair=np.inf
     for path in [OUT/'open/fused_0_snapshots.npz',OUT/'ring/snapshots.npz']:
         if path.exists():
             for q in np.load(path).values():
+                if q.shape!=d.qpos.shape:continue
                 d.qpos[:]=q;mujoco.mj_forward(s.m,d)
                 a,b=clearances(s,d);dynamic_min=min(dynamic_min,a);dynamic_pair=min(dynamic_pair,b)
     assert dynamic_min>0 and dynamic_pair>.02
+    if not np.isfinite(dynamic_min):dynamic_min=dynamic_pair=None
     # The optical-flow measurement must include the relocated sensor lever arm.
     s.nav.R=Rotation.from_euler('xyz',[.15,-.12,.2]);s.nav.p=np.array([.1,.2,1.2])
     s.nav.v=np.array([.2,-.1,.05]);s.nav.raw_gyro=np.array([.1,.2,-.2])

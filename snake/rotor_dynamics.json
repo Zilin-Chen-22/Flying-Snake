@@ -1,9 +1,19 @@
 {
-  "spin_inertia_kg_m2": 6.891430533333334e-06,
-  "transverse_inertia_kg_m2": 6.344715266666668e-06,
-  "spinning_mass_kg": 0.016,
-  "spinning_com_z_m": 0.00625,
+  "spin_inertia_kg_m2": 7.471810625e-06,
+  "transverse_inertia_kg_m2": 5.649313133729051e-06,
+  "spinning_mass_kg": 0.01611,
+  "spinning_com_z_m": 0.006378026070763501,
   "motor_torque_limit_Nm": 0.25,
   "speed_time_constant_s": 0.04,
-  "assumption": "4 g propeller with radially uniform blade mass; 12 g motor bell approximated as a 12 mm radius ring. Design estimate, not measured."
+  "assumption": "24 V static thrust table supplied by user. Bell ring 12 g at 12 mm, uniform radial blade mass. Drag retains prior D^5 estimate. Torque limit and response are assumptions.",
+  "motor_model": "2307.5 V3 1960KV + GEMFAN 51466-3",
+  "motor_mass_kg": 0.0375,
+  "bell_mass_kg": 0.012,
+  "kv_rpm_per_V": 1960,
+  "voltage_V": 24,
+  "prop_diameter_m": 0.1295,
+  "prop_mass_kg": 0.00411,
+  "blades": 3,
+  "pitch_in": 4.7,
+  "reaction_kq_Nm_per_rad_s_squared": 1.8293260459155055e-08
 }

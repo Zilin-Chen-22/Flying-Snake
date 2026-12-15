@@ -1,14 +1,13 @@
 """Spatial encoder/relative-IMU shape observer; no plant state access.
-Twelve curvature components describe three two-section trunks. Full 3D relative
+Six encoders measure total bend about two axes on each of three trunks. Full 3D relative
 orientations are propagated from station gyros; gravity corrects tilt at low
 motion, and encoders anchor drift and the unobserved internal shape modes.
 """
 import numpy as np
 from scipy.spatial.transform import Rotation as Rot
-from compact_drive import H,COUNTS
+from compact_drive import spool_map, JOINT_STIFFNESS, COUNTS
 
 BASE=[Rot.from_euler('y',a,degrees=True).as_matrix() for a in [90,-90,-90]]
-HINV=np.linalg.inv(H)
 
 def endpoint_rotation(sections,arm,base_yaw=(0.,0.,0.),mount_yaw=(0.,0.,0.),observed_counts=COUNTS):
     R=Rot.from_euler("z",base_yaw[arm]).as_matrix()@BASE[arm]
@@ -20,13 +19,16 @@ def endpoint_rotation(sections,arm,base_yaw=(0.,0.,0.),mount_yaw=(0.,0.,0.),obse
     return R@BASE[arm].T@Rot.from_euler("z",mount_yaw[arm]).as_matrix()
 
 class ShapeEstimator:
-    def __init__(self,base_yaw=(0.,0.,0.),mount_yaw=(0.,0.,0.),observed_counts=COUNTS):
+    def __init__(self,base_yaw=(0.,0.,0.),mount_yaw=(0.,0.,0.),observed_counts=COUNTS,spool_matrix=None):
+        H=spool_map(JOINT_STIFFNESS) if spool_matrix is None else spool_matrix
+        # With one spool per axis the minimum-norm estimate splits curvature equally.
+        self.HINV=np.linalg.pinv(H)
         self.orientation=lambda sections,arm:endpoint_rotation(sections,arm,base_yaw,mount_yaw,observed_counts)
         self.sections=np.zeros((3,2,2))
         self.relative_R=[self.orientation(np.zeros((2,2)),arm) for arm in range(3)]
         self.correction=np.zeros((3,2,2));self.accel=np.tile([0.,0.,9.81],(4,1));self.tick=0
     def update(self,encoders,imus,dt):
-        encoded=np.einsum('jk,aki->aji',HINV,encoders.reshape(3,2,2))
+        encoded=np.einsum('jk,aki->aji',self.HINV,encoders.reshape(3,-1,2))
         self.accel+=.02*(np.array([imu[1] for imu in imus])-self.accel)
         central=imus[0][0]
         for arm in range(3):

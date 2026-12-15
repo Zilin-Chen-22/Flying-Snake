@@ -14,6 +14,7 @@ for arg in "$@"; do
     esac
 done
 if [ "$(uname -s)" = Darwin ]; then
-    exec .venv/bin/mjpython snake/run.py "$@"
+    # Invoke Python explicitly because the mjpython shebang can contain spaces.
+    exec .venv/bin/python .venv/bin/mjpython snake/run.py "$@"
 fi
 exec .venv/bin/python snake/run.py "$@"

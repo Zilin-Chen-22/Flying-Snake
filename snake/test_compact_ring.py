@@ -17,7 +17,7 @@ def run(seed=0,outdir=None):
   last=latched;gap=float(np.linalg.norm(np.diff(s.d.site_xpos[s.dock_sites],axis=0)))
   maxp=max(maxp,float(np.linalg.norm(s.d.qpos[:3]-[0,0,1])));maxz=max(maxz,float(abs(s.d.qpos[2]-1)))
   centers=s.prop_centers()
-  minclear=min(minclear,float(np.linalg.norm(centers[0]-centers[1])-.12446))
+  minclear=min(minclear,float(np.linalg.norm(centers[0]-centers[1])-s.spin_config['prop_diameter_m']))
   rows.append(np.r_[s.d.time,s.d.qpos[:3],gap,int(latched),s.rpm])
   if i in [6000,11000,17000]:snap[str(i)]=s.d.qpos.copy()
   if i%1000==0:print(round(s.d.time,1),gap,maxp,flush=True)

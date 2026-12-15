@@ -12,7 +12,7 @@ from aiding_sensors import AidingSensors
 from build_compact import build
 from build_snake import ROOT
 from imu_sensor import SampledIMU
-from compact_drive import TendonDrive
+from compact_drive import TendonDrive, COUNTS
 from compact_estimator import ShapeEstimator
 from centroidal import CentroidalObserver, composite_inertia
 from gimbal_prediction import GimbalPrediction
@@ -31,13 +31,20 @@ def skew(v):
     x,y,z=v;return np.array([[0,-z,y],[z,0,-x],[-y,x,0.]])
 
 class CompactSnake:
-    def __init__(self,mode='fused',seed=0,model_builder=build,estimator_factory=None,dynamic_compensation=True):
+    def __init__(self,mode='fused',seed=0,model_builder=build,estimator_factory=None,dynamic_compensation=True,baseline=False):
+        self.baseline=baseline
+        self.morph_rate=.12
+        self.close_scale=1.035
         self.dynamic_compensation=dynamic_compensation
         self.info=model_builder();self.estimator_factory=estimator_factory
         self.m=mujoco.MjModel.from_xml_path(self.info.get('model_path',str(ROOT/'snake.xml')))
         self.d=mujoco.MjData(self.m);self.kin=mujoco.MjData(self.m)
         self.config=json.loads((ROOT.parent/'parameters.json').read_text())
         self.config['flow_sensor_offset_m']=self.info.get('flow_sensor_offset_m',[0,0,-.085])
+        spin=self.info['rotor_dynamics']
+        self.config.update(motor_model=spin['motor_model'],thrust_curve='pchip',
+                           reaction_kq_Nm_per_rad_s_squared=spin['reaction_kq_Nm_per_rad_s_squared'],
+                           motor_time_constant_s=spin['speed_time_constant_s'])
         self.prop=Propulsion(self.config)
         self.mode=mode;self.mass=float(self.m.body_mass.sum());self.dt=.01;self.physics_dt=.002
         self.names=self.info['rotors'];self.shape_names=self.info['shape_joints']
@@ -66,7 +73,7 @@ class CompactSnake:
         self.rpm=np.ones(2)*self.hover_rpm;self.rpm_command=self.rpm.copy();self.tilt_command=np.zeros(4)
         self.push_until=0;self.push_wrench=np.zeros(6);self.force_integral=np.zeros(3);self.allocated=None;self.allocation_failures=0;self.allocation_fallbacks=0
         mujoco.mj_forward(self.m,self.d)
-        self.drive=TendonDrive(self.m,self.d,self.info);self.shape_filter=ShapeEstimator() if self.estimator_factory is None else self.estimator_factory(self.info)
+        self.drive=TendonDrive(self.m,self.d,self.info);self.shape_filter=ShapeEstimator(spool_matrix=self.drive.H) if self.estimator_factory is None else self.estimator_factory(self.info)
         self.feedback_rng=np.random.default_rng(19700+seed)
         self.tilt_feedback=np.zeros(4);self.speed_feedback=-self.sign*self.rpm*2*np.pi/60;self.raw_speed_feedback=self.speed_feedback.copy()
         self.centroidal=CentroidalObserver(self.m,self.shape_q,self.shape_v,self.tilt_q,self.tilt_v,self.spin_v,self.drive.q,self.drive.v,self.sites,self.spin_config['spin_inertia_kg_m2'],self.dt)
@@ -90,7 +97,7 @@ class CompactSnake:
             return
         self.d.eq_active[self.latch_id]=0
         angles=PRESETS['straight' if name=='ring_open' else name];self.preset=name
-        self.target=np.deg2rad(np.array(angles))[:,None,:]*np.array([3,3])[None,:,None]/6
+        self.target=np.deg2rad(np.array(angles))[:,None,:]*COUNTS[None,:,None]/COUNTS.sum()
     def push(self):
         self.push_wrench=np.array([.8,-.5,.2,.01,-.01,.02]);self.push_until=self.d.time+.3
     def truth_state(self):
@@ -134,7 +141,10 @@ class CompactSnake:
         com_velocity=v+R@(np.cross(omega,com)+self.centroidal.cvel)
         ep=np.array([0,0,1])+reference_offset-com_position
         self.force_integral=np.clip(self.force_integral+ep*self.dt,-.5,.5)
-        acc=np.clip(3*ep-3.5*(com_velocity-self.com_reference_velocity)+.25*self.force_integral+self.com_reference_acceleration,-2,2)
+        # Follow the moving COM reference with enough bandwidth to arrest
+        # lateral motion as the two thrust axes return to a straight line.
+        kp,kd=(3.,3.5) if self.baseline else (9.,5.)
+        acc=np.clip(kp*ep-kd*(com_velocity-self.com_reference_velocity)+.25*self.force_integral+self.com_reference_acceleration,-2,2)
         if self.previous_omega is not None:
             self.angular_accel+=(1-np.exp(-self.dt/.12))*((omega-self.previous_omega)/self.dt-self.angular_accel)
         self.previous_omega=omega.copy()
@@ -147,10 +157,13 @@ class CompactSnake:
         if self.previous_support is not None:
             relative_rate=Rotation.from_matrix(support.T@self.previous_support).as_rotvec()/self.dt
             rate_world=np.column_stack([x,y,z])@relative_rate
-            self.desired_rate+=(1-np.exp(-self.dt/.3))*(rate_world-self.desired_rate)
+            tau=.30 if self.baseline else .12
+            self.desired_rate+=(1-np.exp(-self.dt/tau))*(rate_world-self.desired_rate)
         self.previous_support=support.copy()
         rate_error=omega-R.T@self.desired_rate
-        alpha=-np.array([25,20,8])*err-np.array([12,12,6])*rate_error
+        # Roll about the station line couples strongly to lateral acceleration.
+        roll_p,roll_d=(25.,12.) if self.baseline else (120.,22.)
+        alpha=-np.array([roll_p,20,8])*err-np.array([roll_d,12,6])*rate_error
         self.alpha_command=alpha.copy()
         gyro_predictor=GimbalPrediction(self.m,self.kin,self.tilt_v,self.tilt_q,self.servos,self.sites,self.speed_feedback,self.spin_config['spin_inertia_kg_m2'],self.centroidal.rates[self.centroidal.tilt_slice],self.dt)
         # Shape-induced gyro stays in the bias; commanded gimbal gyro is solved
@@ -198,8 +211,7 @@ class CompactSnake:
                     hacc=np.clip(raw,-motor_limit,motor_limit)+drag[i]
                     residual[3:6]-=weights[3:6]*hacc*axes[i]
                     if abs(raw)<motor_limit and 0<T<limit:
-                        x=rpm/10000
-                        slope=sum(p*c*x**(p-1) for c,p in zip(self.prop.coeff,[2,3,4]))/10000
+                        slope=self.prop.thrust_slope(rpm)
                         dh=-self.sign[i]*J/tau*(2*np.pi/60)/max(slope,1e-8)
                         jac[3:6,sl]-=weights[3:6,None]*np.outer(axes[i],dh*f[sl]/T)
             return residual,jac
@@ -231,11 +243,21 @@ class CompactSnake:
         self.d.ctrl[self.spin_motors]=self.spin_motor_torque
         self.d.ctrl[self.forces]=self.prop.thrust(self.rpm)
         self.d.ctrl[self.torques]=drag/self.sign
-        self.d.ctrl[self.servos]=self.tilt_command
+        # Plant-only STS3032 torque/speed envelope, separate from sensor feedback.
+        spec=self.info['vector_servo']
+        q=self.d.qpos[self.tilt_q];v=self.d.qvel[self.tilt_v]
+        kp=self.m.actuator_gainprm[self.servos,0]
+        kv=-self.m.actuator_biasprm[self.servos,2]
+        torque=kp*(self.tilt_command-q)-kv*v
+        bound=np.clip(spec['stall_Nm']*(1-np.sign(torque)*v/spec['no_load_rad_s']),0,spec['rated_Nm'])
+        self.d.ctrl[self.servos]=q+(kv*v+np.clip(torque,-bound,bound))/kp
         self.drive.command(self.shape_command+self.shape_trim)
         self.drive.apply(self.d)
     def step(self,perturb=None):
-        self.shape_command+=np.clip(self.target-self.shape_command,-np.array([3,3])[None,:,None]*.008*self.dt,np.array([3,3])[None,:,None]*.008*self.dt)
+        # Keep the geometric docking solution separate from cable compliance trim.
+        target=self.target*self.close_scale if self.want_latch else self.target
+        increment=COUNTS[None,:,None]*self.morph_rate*self.dt
+        self.shape_command+=np.clip(target-self.shape_command,-increment,increment)
         self.shape_trim=np.clip(self.shape_trim+.2*(self.shape_command-self.shape_filter.sections)*self.dt,-.08,.08)
         self.sample_actuator_feedback()
         self.allocate()
@@ -266,7 +288,7 @@ class CompactSnake:
             if gap<.02 and np.linalg.norm(velocities[0]-velocities[1])<.12:self.d.eq_active[self.latch_id]=1
     def status(self):
         self.geometry()
-        return dict(design="compact",latched=bool(self.d.eq_active[self.latch_id]),estimated_dock_gap_m=float(np.linalg.norm(self.kin.site_xpos[self.dock_sites[0]]-self.kin.site_xpos[self.dock_sites[1]])),time=round(self.d.time,2),mode=self.mode,shape=self.preset,estimated_position=self.estimated_state()[0].round(3).tolist(),true_position=self.d.qpos[:3].round(3).tolist(),rpm=self.rpm.round().astype(int).tolist(),shape_estimated_deg=np.rad2deg(self.shape_filter.sections[:,:,0].sum(axis=1)).tolist(),shape_spatial_deg=np.rad2deg(self.shape_filter.sections.sum(axis=1)).tolist(),mass_kg=self.mass,tension_range_N=[float(self.drive.tension.min()),float(self.drive.tension.max())],spin_motor_torque_Nm=self.spin_motor_torque.tolist(),spin_inertia_kg_m2=self.spin_config["spin_inertia_kg_m2"],spool_torque_max_Nm=float(abs(self.drive.motor_torque).max()))
+        return dict(design="compact",latched=bool(self.d.eq_active[self.latch_id]),estimated_dock_gap_m=float(np.linalg.norm(self.kin.site_xpos[self.dock_sites[0]]-self.kin.site_xpos[self.dock_sites[1]])),time=round(self.d.time,2),mode=self.mode,shape=self.preset,estimated_position=self.estimated_state()[0].round(3).tolist(),true_position=self.d.qpos[:3].round(3).tolist(),rpm=self.rpm.round().astype(int).tolist(),shape_estimated_deg=np.rad2deg(self.shape_filter.sections[:,:,0].sum(axis=1)).tolist(),shape_spatial_deg=np.rad2deg(self.shape_filter.sections.sum(axis=1)).tolist(),mass_kg=self.mass,tension_range_N=[float(self.drive.tension.min()),float(self.drive.tension.max())],spin_motor_torque_Nm=self.spin_motor_torque.tolist(),spin_inertia_kg_m2=self.spin_config["spin_inertia_kg_m2"],spool_torque_max_Nm=float(abs(self.drive.motor_torque).max()),servo_torque_max_Nm=float(abs(self.drive.motor_torque).max()/self.drive.gain),servo_model=self.info["spool_servo"]["model"],spool_reduction=self.drive.gear,spool_radius_mm=self.drive.radius*1000)
 
 if __name__=='__main__':
     s=CompactSnake(mode='truth');print('mass',s.mass,'hover',s.hover_rpm,flush=True)

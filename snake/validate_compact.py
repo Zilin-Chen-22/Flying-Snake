@@ -11,7 +11,7 @@ def trial(mode='fused',seed=0,seconds=150):
    s.shape(phases[min(i//1000,len(phases)-1)]);print(mode,seed,round(s.d.time,1),s.preset,flush=True)
   if i%2000==1500:s.push()
   s.step();p=s.d.qpos[:3];centers=s.prop_centers()
-  min_gap=min(min_gap,float(np.linalg.norm(centers[0]-centers[1])-.12446));max_torque=max(max_torque,float(abs(s.drive.motor_torque).max()))
+  min_gap=min(min_gap,float(np.linalg.norm(centers[0]-centers[1])-s.spin_config['prop_diameter_m']));max_torque=max(max_torque,float(abs(s.drive.motor_torque).max()))
   rows.append(np.r_[s.d.time,p,s.nav.p,s.rpm,s.tilt_command,s.drive.tension])
   if i%1000==999:snapshots[str(i//1000)]=s.d.qpos.copy()
   if s.d.ncon or not np.isfinite(p).all():contacts+=1;break

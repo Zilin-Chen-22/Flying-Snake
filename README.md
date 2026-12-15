@@ -2,6 +2,8 @@
 
 在 MuJoCo 中运行双矢量旋翼连续体机器人的悬停、变形和闭合仿真。
 
+默认 compact 构型为三节连续体，总长 840 mm，每节 280 mm，含 4 个直径 80 mm 的圆盘。6 个 STS3046 直驱半径 12 mm 的卷筒，4 个 STS3032 控制两站双轴倾转，均按 6 V 建模。两个旋翼站各使用 2307.5 V3 1960KV 电机与 51466 三叶桨。静推力采用该组合的 24 V 测试表，详见[当前模型和假设](snake/INLINE.md)。下方早期版本的测试数据仅供对照。
+
 ```sh
 git clone git@github.com:Zilin-Chen-22/Flying-Snake.git
 cd Flying-Snake
