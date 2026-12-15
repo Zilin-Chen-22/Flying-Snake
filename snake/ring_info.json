@@ -1,0 +1,252 @@
+{
+  "source_sha256": "874a8941e473f6895e339184451a42bb75f86751036b20df825739a075f8ee7d",
+  "lengths": [
+    0.04125,
+    0.04125,
+    0.04125,
+    0.04125,
+    0.0375,
+    0.0375,
+    0.0375,
+    0.0375,
+    0.0375,
+    0.0375,
+    0.0416667,
+    0.0416667,
+    0.0416667,
+    0.0416667,
+    0.0416667,
+    0.0416667
+  ],
+  "radii": [
+    0.03,
+    0.029,
+    0.028,
+    0.027,
+    0.026,
+    0.025,
+    0.024,
+    0.023,
+    0.022,
+    0.021,
+    0.02,
+    0.019,
+    0.018,
+    0.017,
+    0.016,
+    0.015
+  ],
+  "rotors": [
+    "center_0",
+    "center_1",
+    "front_tip_0",
+    "front_tip_1",
+    "rear_tip_0",
+    "rear_tip_1"
+  ],
+  "shape_joints": [
+    "front_bend_1_x",
+    "front_bend_1_y",
+    "front_bend_2_x",
+    "front_bend_2_y",
+    "front_bend_3_x",
+    "front_bend_3_y",
+    "front_bend_4_x",
+    "front_bend_4_y",
+    "front_bend_5_x",
+    "front_bend_5_y",
+    "front_bend_6_x",
+    "front_bend_6_y",
+    "front_bend_7_x",
+    "front_bend_7_y",
+    "front_bend_8_x",
+    "front_bend_8_y",
+    "front_bend_9_x",
+    "front_bend_9_y",
+    "front_bend_10_x",
+    "front_bend_10_y",
+    "front_bend_11_x",
+    "front_bend_11_y",
+    "front_bend_12_x",
+    "front_bend_12_y",
+    "front_bend_13_x",
+    "front_bend_13_y",
+    "front_bend_14_x",
+    "front_bend_14_y",
+    "front_bend_15_x",
+    "front_bend_15_y",
+    "front_bend_16_x",
+    "front_bend_16_y",
+    "rear_bend_1_x",
+    "rear_bend_1_y",
+    "rear_bend_2_x",
+    "rear_bend_2_y",
+    "rear_bend_3_x",
+    "rear_bend_3_y",
+    "rear_bend_4_x",
+    "rear_bend_4_y",
+    "rear_bend_5_x",
+    "rear_bend_5_y",
+    "rear_bend_6_x",
+    "rear_bend_6_y",
+    "rear_bend_7_x",
+    "rear_bend_7_y",
+    "rear_bend_8_x",
+    "rear_bend_8_y",
+    "rear_bend_9_x",
+    "rear_bend_9_y",
+    "rear_bend_10_x",
+    "rear_bend_10_y",
+    "rear_bend_11_x",
+    "rear_bend_11_y",
+    "rear_bend_12_x",
+    "rear_bend_12_y",
+    "rear_bend_13_x",
+    "rear_bend_13_y",
+    "rear_bend_14_x",
+    "rear_bend_14_y",
+    "rear_bend_15_x",
+    "rear_bend_15_y",
+    "rear_bend_16_x",
+    "rear_bend_16_y"
+  ],
+  "source_sections": [
+    4,
+    6,
+    6
+  ],
+  "bending_axes": 2,
+  "cables": [
+    "front_cable_0_x_plus",
+    "front_cable_0_x_minus",
+    "front_cable_0_y_plus",
+    "front_cable_0_y_minus",
+    "front_cable_1_x_plus",
+    "front_cable_1_x_minus",
+    "front_cable_1_y_plus",
+    "front_cable_1_y_minus",
+    "front_cable_2_x_plus",
+    "front_cable_2_x_minus",
+    "front_cable_2_y_plus",
+    "front_cable_2_y_minus",
+    "rear_cable_0_x_plus",
+    "rear_cable_0_x_minus",
+    "rear_cable_0_y_plus",
+    "rear_cable_0_y_minus",
+    "rear_cable_1_x_plus",
+    "rear_cable_1_x_minus",
+    "rear_cable_1_y_plus",
+    "rear_cable_1_y_minus",
+    "rear_cable_2_x_plus",
+    "rear_cable_2_x_minus",
+    "rear_cable_2_y_plus",
+    "rear_cable_2_y_minus"
+  ],
+  "spools": [
+    "front_spool_0_x",
+    "front_spool_0_y",
+    "front_spool_1_x",
+    "front_spool_1_y",
+    "front_spool_2_x",
+    "front_spool_2_y",
+    "rear_spool_0_x",
+    "rear_spool_0_y",
+    "rear_spool_1_x",
+    "rear_spool_1_y",
+    "rear_spool_2_x",
+    "rear_spool_2_y"
+  ],
+  "design": "ring",
+  "ring": {
+    "radius_m": 0.2267069414339663,
+    "center_y_m": 0.2156293980289882,
+    "base_yaw_rad": 0.22708703516374473,
+    "section_angles_rad": [
+      0.7288195972360139,
+      0.9936056712673712,
+      1.104304123356545
+    ],
+    "station_disk": 11,
+    "station_offset_m": 0.012930691590562095,
+    "station_mount_yaw_rad": -0.039213065465855124,
+    "station_angle_deg": 119.99741155052675,
+    "centerline_radial_error_m": 0.0006483166956047504,
+    "endpoint_gap_m": 8.683291607969323e-08,
+    "rotor_half_spacing_m": 0.1,
+    "rotor_outset_m": 0.0,
+    "centerline_points": [
+      [
+        0.07,
+        0.0
+      ],
+      [
+        0.10784286691960396,
+        0.01641584366717547
+      ],
+      [
+        0.14208477937317204,
+        0.039417016061690055
+      ],
+      [
+        0.17159209443361254,
+        0.0682420201020003
+      ],
+      [
+        0.1953879169271791,
+        0.10193654980423343
+      ],
+      [
+        0.21167510369252227,
+        0.13571490896022015
+      ],
+      [
+        0.22217127664471698,
+        0.17171602496177787
+      ],
+      [
+        0.2265892493781364,
+        0.20895486915606998
+      ],
+      [
+        0.22480814148091555,
+        0.24641254733636375
+      ],
+      [
+        0.21687668595101148,
+        0.2830641777663617
+      ],
+      [
+        0.20301189580977932,
+        0.3179069330296814
+      ],
+      [
+        0.18078153501443506,
+        0.35314788857573354
+      ],
+      [
+        0.1524770705749423,
+        0.3837251870450799
+      ],
+      [
+        0.11905460293051548,
+        0.4086059536218404
+      ],
+      [
+        0.08164311426213779,
+        0.4269497374328715
+      ],
+      [
+        0.04150633244651793,
+        0.43813690125465077
+      ],
+      [
+        4.341645803984662e-08,
+        0.4417895523251925
+      ]
+    ],
+    "rotor_tower_height_m": 0.16
+  },
+  "model_path": "/Users/Zhuanz/personal/PhD/flying snake\u4eff\u771f/snake/ring.xml",
+  "motor_torque_limit": 0.6,
+  "tendon_preload_N": 20.0
+}

@@ -1,0 +1,27 @@
+{
+  "motor_model": "HULK2204.5-1750KV",
+  "motor_time_constant_s": 0.04,
+  "reaction_kq_Nm_per_rad_s_squared": 1.5e-08,
+  "imu_accel_noise_std_m_s2": 0.02,
+  "imu_gyro_noise_std_rad_s": 0.001,
+  "imu_accel_residual_bias_m_s2": [
+    0.005,
+    -0.004,
+    0.008
+  ],
+  "imu_gyro_residual_bias_rad_s": [
+    0.0001,
+    -0.0001,
+    0.0002
+  ],
+  "seed": 42,
+  "aiding_rate_hz": 50,
+  "flow_noise_std_rad_s": 0.01,
+  "range_noise_std_m": 0.01,
+  "flow_bias_rad_s": [
+    0.0005,
+    -0.0004
+  ],
+  "range_bias_m": 0.003,
+  "aiding_dropout_probability": 0.03
+}

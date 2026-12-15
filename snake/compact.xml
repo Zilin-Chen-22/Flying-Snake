@@ -1,0 +1,819 @@
+<mujoco model="Compact snake: three trunks, two vector rotors">
+  <compiler angle="radian" />
+  <option timestep=".002" integrator="implicit" />
+  <visual>
+    <global offwidth="1200" offheight="800" />
+    <headlight ambient=".5 .5 .5" />
+  </visual>
+  <asset>
+    <texture name="floor_grid" type="2d" builtin="checker" rgb1=".12 .17 .22" rgb2=".20 .26 .32" width="512" height="512" />
+    <material name="floor_grid" texture="floor_grid" texrepeat="1 1" texuniform="true" reflectance=".05" />
+  </asset>
+  <default>
+    <geom contype="2" conaffinity="1" />
+  </default>
+  <worldbody>
+    <light pos="0 -2 4" />
+    <geom name="ground" type="plane" size="5 5 .1" material="floor_grid" contype="1" conaffinity="2" />
+    <geom type="box" pos="-5.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -5.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-4.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -4.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-4.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -4.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-3.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -3.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-3.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -3.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-2.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -2.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-2.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -2.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-1.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -1.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-1.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -1.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="-0.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 -0.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 0.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="1.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 1.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="1.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 1.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="2.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 2.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="2.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 2.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="3.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 3.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="3.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 3.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="4.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 4.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="4.5 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 4.5 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="5.0 0 .0003" size=".0015 5 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 5.0 .0003" size="5 .0015 .0002" rgba=".35 .42 .49 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 0 .0006" size="5 .003 .0002" rgba=".75 .25 .22 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0 0 .0007" size=".003 5 .0002" rgba=".22 .48 .8 1" contype="0" conaffinity="0" />
+    <body name="frame" pos="0 0 1">
+      <freejoint />
+      <geom type="box" pos="0 0 -.17" size=".045 .028 .022" mass=".12" rgba=".15 .2 .25 1" />
+      <geom type="box" pos="0 0 -.13" size=".04 .025 .008" mass=".035" />
+      <site name="imu" size=".003" />
+      <site name="flow_range" pos="0 0 -.205" size=".003" />
+      <body name="left_spool_0_x_body" pos="-0.05 -0.016 -.10">
+        <joint name="left_spool_0_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="left_spool_0_y_body" pos="-0.05 0.016 -.10">
+        <joint name="left_spool_0_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="left_spool_1_x_body" pos="-0.020000000000000004 -0.016 -.10">
+        <joint name="left_spool_1_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="left_spool_1_y_body" pos="-0.020000000000000004 0.016 -.10">
+        <joint name="left_spool_1_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="left_base" pos="-0.084 0 0" quat=".7071067812 0 0.7071067812 0">
+        <site name="left_x_plus_0" pos="0 0.012 0" size=".0007" />
+        <site name="left_x_minus_0" pos="0 -0.012 0" size=".0007" />
+        <site name="left_y_plus_0" pos="-0.012 0 0" size=".0007" />
+        <site name="left_y_minus_0" pos="0.012 0 0" size=".0007" />
+        <body name="left_diskbody_1" pos="0 0 0">
+          <joint name="left_bend_1_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+          <joint name="left_bend_1_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+          <geom name="left_rod_1" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+          <geom name="left_disk_1" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+          <site name="left_x_plus_1" pos="0 0.012 -0.035555555555555556" size=".0007" />
+          <site name="left_x_minus_1" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+          <site name="left_y_plus_1" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+          <site name="left_y_minus_1" pos="0.012 0 -0.035555555555555556" size=".0007" />
+          <body name="left_diskbody_2" pos="0 0 -0.035555555555555556">
+            <joint name="left_bend_2_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+            <joint name="left_bend_2_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+            <geom name="left_rod_2" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+            <geom name="left_disk_2" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+            <site name="left_x_plus_2" pos="0 0.012 -0.035555555555555556" size=".0007" />
+            <site name="left_x_minus_2" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+            <site name="left_y_plus_2" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+            <site name="left_y_minus_2" pos="0.012 0 -0.035555555555555556" size=".0007" />
+            <body name="left_diskbody_3" pos="0 0 -0.035555555555555556">
+              <joint name="left_bend_3_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+              <joint name="left_bend_3_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+              <geom name="left_rod_3" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+              <geom name="left_disk_3" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+              <site name="left_x_plus_3" pos="0 0.012 -0.035555555555555556" size=".0007" />
+              <site name="left_x_minus_3" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+              <site name="left_y_plus_3" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+              <site name="left_y_minus_3" pos="0.012 0 -0.035555555555555556" size=".0007" />
+              <body name="left_diskbody_4" pos="0 0 -0.035555555555555556">
+                <joint name="left_bend_4_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                <joint name="left_bend_4_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                <geom name="left_rod_4" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                <geom name="left_disk_4" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                <site name="left_x_plus_4" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                <site name="left_x_minus_4" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                <site name="left_y_plus_4" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                <site name="left_y_minus_4" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                <body name="left_diskbody_5" pos="0 0 -0.035555555555555556">
+                  <joint name="left_bend_5_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                  <joint name="left_bend_5_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                  <geom name="left_rod_5" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                  <geom name="left_disk_5" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                  <site name="left_x_plus_5" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                  <site name="left_x_minus_5" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                  <site name="left_y_plus_5" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                  <site name="left_y_minus_5" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                  <body name="left_diskbody_6" pos="0 0 -0.035555555555555556">
+                    <joint name="left_bend_6_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                    <joint name="left_bend_6_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                    <geom name="left_rod_6" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                    <geom name="left_disk_6" type="cylinder" pos="0 0 -0.023555555555555555" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                    <site name="left_x_plus_6" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                    <site name="left_x_minus_6" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                    <site name="left_y_plus_6" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                    <site name="left_y_minus_6" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                    <body name="left_tip" pos="0 0 -0.035555555555555556" quat=".7071067812 0 -0.7071067812 0">
+                      <geom type="box" pos="0.004 0 0" size=".004 .004 .004" mass=".005" />
+                      <site name="left_imu" size=".003" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="middle_spool_0_x_body" pos="0.020000000000000004 -0.016 -.10">
+        <joint name="middle_spool_0_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="middle_spool_0_y_body" pos="0.020000000000000004 0.016 -.10">
+        <joint name="middle_spool_0_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="middle_spool_1_x_body" pos="0.05 -0.016 -.10">
+        <joint name="middle_spool_1_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="middle_spool_1_y_body" pos="0.05 0.016 -.10">
+        <joint name="middle_spool_1_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="middle_base" pos="0.084 0 0" quat=".7071067812 0 -0.7071067812 0">
+        <site name="middle_x_plus_0" pos="0 0.012 0" size=".0007" />
+        <site name="middle_x_minus_0" pos="0 -0.012 0" size=".0007" />
+        <site name="middle_y_plus_0" pos="-0.012 0 0" size=".0007" />
+        <site name="middle_y_minus_0" pos="0.012 0 0" size=".0007" />
+        <body name="middle_diskbody_1" pos="0 0 0">
+          <joint name="middle_bend_1_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+          <joint name="middle_bend_1_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+          <geom name="middle_rod_1" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+          <geom name="middle_disk_1" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+          <site name="middle_x_plus_1" pos="0 0.012 -0.035555555555555556" size=".0007" />
+          <site name="middle_x_minus_1" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+          <site name="middle_y_plus_1" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+          <site name="middle_y_minus_1" pos="0.012 0 -0.035555555555555556" size=".0007" />
+          <body name="middle_diskbody_2" pos="0 0 -0.035555555555555556">
+            <joint name="middle_bend_2_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+            <joint name="middle_bend_2_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+            <geom name="middle_rod_2" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+            <geom name="middle_disk_2" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+            <site name="middle_x_plus_2" pos="0 0.012 -0.035555555555555556" size=".0007" />
+            <site name="middle_x_minus_2" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+            <site name="middle_y_plus_2" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+            <site name="middle_y_minus_2" pos="0.012 0 -0.035555555555555556" size=".0007" />
+            <body name="middle_diskbody_3" pos="0 0 -0.035555555555555556">
+              <joint name="middle_bend_3_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+              <joint name="middle_bend_3_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+              <geom name="middle_rod_3" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+              <geom name="middle_disk_3" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+              <site name="middle_x_plus_3" pos="0 0.012 -0.035555555555555556" size=".0007" />
+              <site name="middle_x_minus_3" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+              <site name="middle_y_plus_3" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+              <site name="middle_y_minus_3" pos="0.012 0 -0.035555555555555556" size=".0007" />
+              <body name="middle_diskbody_4" pos="0 0 -0.035555555555555556">
+                <joint name="middle_bend_4_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                <joint name="middle_bend_4_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                <geom name="middle_rod_4" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                <geom name="middle_disk_4" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                <site name="middle_x_plus_4" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                <site name="middle_x_minus_4" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                <site name="middle_y_plus_4" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                <site name="middle_y_minus_4" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                <body name="middle_diskbody_5" pos="0 0 -0.035555555555555556">
+                  <joint name="middle_bend_5_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                  <joint name="middle_bend_5_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                  <geom name="middle_rod_5" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                  <geom name="middle_disk_5" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                  <site name="middle_x_plus_5" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                  <site name="middle_x_minus_5" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                  <site name="middle_y_plus_5" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                  <site name="middle_y_minus_5" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                  <body name="middle_diskbody_6" pos="0 0 -0.035555555555555556">
+                    <joint name="middle_bend_6_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                    <joint name="middle_bend_6_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                    <geom name="middle_rod_6" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                    <geom name="middle_disk_6" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                    <site name="middle_x_plus_6" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                    <site name="middle_x_minus_6" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                    <site name="middle_y_plus_6" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                    <site name="middle_y_minus_6" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                    <body name="middle_tip" pos="0 0 -0.035555555555555556" quat=".7071067812 0 0.7071067812 0">
+                      <geom type="box" pos="-0.004 0 0" size=".004 .004 .004" mass=".005" />
+                      <site name="middle_imu" size=".003" />
+                      <body name="station_b" pos=".084 0 0">
+                        <geom type="box" pos="0 0 -.17" size=".045 .028 .022" mass=".12" rgba=".15 .2 .25 1" />
+                        <geom type="box" pos="0 0 -.13" size=".04 .025 .008" mass=".035" />
+                        <body name="right_spool_0_x_body" pos="-0.015 -0.016 -.10">
+                          <joint name="right_spool_0_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+                          <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+                        </body>
+                        <body name="right_spool_0_y_body" pos="-0.015 0.016 -.10">
+                          <joint name="right_spool_0_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+                          <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+                        </body>
+                        <body name="right_spool_1_x_body" pos="0.015 -0.016 -.10">
+                          <joint name="right_spool_1_x" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+                          <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+                        </body>
+                        <body name="right_spool_1_y_body" pos="0.015 0.016 -.10">
+                          <joint name="right_spool_1_y" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+                          <geom type="cylinder" size=".012 .014" mass=".045" rgba=".7 .5 .2 1" />
+                        </body>
+                        <body name="right_base" pos="0.084 0 0" quat=".7071067812 0 -0.7071067812 0">
+                          <site name="right_x_plus_0" pos="0 0.012 0" size=".0007" />
+                          <site name="right_x_minus_0" pos="0 -0.012 0" size=".0007" />
+                          <site name="right_y_plus_0" pos="-0.012 0 0" size=".0007" />
+                          <site name="right_y_minus_0" pos="0.012 0 0" size=".0007" />
+                          <body name="right_diskbody_1" pos="0 0 0">
+                            <joint name="right_bend_1_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                            <joint name="right_bend_1_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                            <geom name="right_rod_1" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                            <geom name="right_disk_1" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                            <site name="right_x_plus_1" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                            <site name="right_x_minus_1" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                            <site name="right_y_plus_1" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                            <site name="right_y_minus_1" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                            <body name="right_diskbody_2" pos="0 0 -0.035555555555555556">
+                              <joint name="right_bend_2_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                              <joint name="right_bend_2_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                              <geom name="right_rod_2" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                              <geom name="right_disk_2" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                              <site name="right_x_plus_2" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                              <site name="right_x_minus_2" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                              <site name="right_y_plus_2" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                              <site name="right_y_minus_2" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                              <body name="right_diskbody_3" pos="0 0 -0.035555555555555556">
+                                <joint name="right_bend_3_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                <joint name="right_bend_3_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                <geom name="right_rod_3" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                                <geom name="right_disk_3" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                                <site name="right_x_plus_3" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                                <site name="right_x_minus_3" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                                <site name="right_y_plus_3" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                                <site name="right_y_minus_3" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                                <body name="right_diskbody_4" pos="0 0 -0.035555555555555556">
+                                  <joint name="right_bend_4_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                  <joint name="right_bend_4_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                  <geom name="right_rod_4" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                                  <geom name="right_disk_4" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                                  <site name="right_x_plus_4" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                                  <site name="right_x_minus_4" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                                  <site name="right_y_plus_4" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                                  <site name="right_y_minus_4" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                                  <body name="right_diskbody_5" pos="0 0 -0.035555555555555556">
+                                    <joint name="right_bend_5_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                    <joint name="right_bend_5_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                    <geom name="right_rod_5" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                                    <geom name="right_disk_5" type="cylinder" pos="0 0 -0.035555555555555556" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                                    <site name="right_x_plus_5" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                                    <site name="right_x_minus_5" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                                    <site name="right_y_plus_5" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                                    <site name="right_y_minus_5" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                                    <body name="right_diskbody_6" pos="0 0 -0.035555555555555556">
+                                      <joint name="right_bend_6_x" axis="1 0 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                      <joint name="right_bend_6_y" axis="0 1 0" range="-.48 .48" stiffness="1.2" damping="3" armature=".00002" />
+                                      <geom name="right_rod_6" type="capsule" fromto="0 0 0 0 0 -0.035555555555555556" size=".002" mass=".002" rgba=".5 .35 .7 1" />
+                                      <geom name="right_disk_6" type="cylinder" pos="0 0 -0.023555555555555555" size=".019 .002" mass=".006" rgba=".2 .65 .7 1" />
+                                      <site name="right_x_plus_6" pos="0 0.012 -0.035555555555555556" size=".0007" />
+                                      <site name="right_x_minus_6" pos="0 -0.012 -0.035555555555555556" size=".0007" />
+                                      <site name="right_y_plus_6" pos="-0.012 0 -0.035555555555555556" size=".0007" />
+                                      <site name="right_y_minus_6" pos="0.012 0 -0.035555555555555556" size=".0007" />
+                                      <body name="right_tip" pos="0 0 -0.035555555555555556" quat=".7071067812 0 0.7071067812 0">
+                                        <geom type="box" pos="-0.004 0 0" size=".004 .004 .004" mass=".005" />
+                                        <site name="right_imu" size=".003" />
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <geom name="rotor_b_connector_-1" type="capsule" fromto="-0.08 0 0 -0.084 0 0" size=".004" mass=".002" rgba=".28 .34 .4 1" />
+                        <geom name="rotor_b_connector_1" type="capsule" fromto="0.08 0 0 0.084 0 0" size=".004" mass=".002" rgba=".28 .34 .4 1" />
+                        <body name="rotor_b_plane_mount" pos="0 0 0">
+                          <geom name="rotor_b_housing_0" type="capsule" fromto="0.082 0.0 0 0.0804243929930649 0.015997406405322517 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_1" type="capsule" fromto="0.0804243929930649 0.015997406405322517 0 0.07575812166592552 0.031380041453937364 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_2" type="capsule" fromto="0.07575812166592552 0.031380041453937364 0 0.06818050820880871 0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_3" type="capsule" fromto="0.06818050820880871 0.045556759107607384 0 0.05798275605729691 0.05798275605729689 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_4" type="capsule" fromto="0.05798275605729691 0.05798275605729689 0 0.04555675910760739 0.06818050820880871 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_5" type="capsule" fromto="0.04555675910760739 0.06818050820880871 0 0.03138004145393737 0.07575812166592552 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_6" type="capsule" fromto="0.03138004145393737 0.07575812166592552 0 0.015997406405322524 0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_7" type="capsule" fromto="0.015997406405322524 0.0804243929930649 0 5.0210518765041486e-18 0.082 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_8" type="capsule" fromto="5.0210518765041486e-18 0.082 0 -0.015997406405322514 0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_9" type="capsule" fromto="-0.015997406405322514 0.0804243929930649 0 -0.03138004145393736 0.07575812166592552 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_10" type="capsule" fromto="-0.03138004145393736 0.07575812166592552 0 -0.04555675910760736 0.06818050820880872 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_11" type="capsule" fromto="-0.04555675910760736 0.06818050820880872 0 -0.05798275605729689 0.05798275605729691 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_12" type="capsule" fromto="-0.05798275605729689 0.05798275605729691 0 -0.06818050820880872 0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_13" type="capsule" fromto="-0.06818050820880872 0.045556759107607384 0 -0.07575812166592552 0.03138004145393737 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_14" type="capsule" fromto="-0.07575812166592552 0.03138004145393737 0 -0.0804243929930649 0.015997406405322545 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_15" type="capsule" fromto="-0.0804243929930649 0.015997406405322545 0 -0.082 1.0042103753008297e-17 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_16" type="capsule" fromto="-0.082 1.0042103753008297e-17 0 -0.0804243929930649 -0.015997406405322528 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_17" type="capsule" fromto="-0.0804243929930649 -0.015997406405322528 0 -0.07575812166592552 -0.03138004145393736 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_18" type="capsule" fromto="-0.07575812166592552 -0.03138004145393736 0 -0.06818050820880873 -0.04555675910760736 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_19" type="capsule" fromto="-0.06818050820880873 -0.04555675910760736 0 -0.057982756057296914 -0.05798275605729689 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_20" type="capsule" fromto="-0.057982756057296914 -0.05798275605729689 0 -0.045556759107607384 -0.06818050820880871 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_21" type="capsule" fromto="-0.045556759107607384 -0.06818050820880871 0 -0.031380041453937406 -0.07575812166592549 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_22" type="capsule" fromto="-0.031380041453937406 -0.07575812166592549 0 -0.015997406405322552 -0.08042439299306489 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_23" type="capsule" fromto="-0.015997406405322552 -0.08042439299306489 0 -1.5063155629512445e-17 -0.082 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_24" type="capsule" fromto="-1.5063155629512445e-17 -0.082 0 0.01599740640532252 -0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_25" type="capsule" fromto="0.01599740640532252 -0.0804243929930649 0 0.031380041453937385 -0.0757581216659255 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_26" type="capsule" fromto="0.031380041453937385 -0.0757581216659255 0 0.045556759107607356 -0.06818050820880873 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_27" type="capsule" fromto="0.045556759107607356 -0.06818050820880873 0 0.057982756057296886 -0.057982756057296914 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_28" type="capsule" fromto="0.057982756057296886 -0.057982756057296914 0 0.06818050820880871 -0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_29" type="capsule" fromto="0.06818050820880871 -0.045556759107607384 0 0.07575812166592549 -0.03138004145393741 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_30" type="capsule" fromto="0.07575812166592549 -0.03138004145393741 0 0.08042439299306489 -0.015997406405322556 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom name="rotor_b_housing_31" type="capsule" fromto="0.08042439299306489 -0.015997406405322556 0 0.082 -2.0084207506016594e-17 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+                          <geom type="capsule" fromto="-0.082 0 0 -0.082 0 -.17" size=".0018" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+                          <geom type="capsule" fromto="0.082 0 0 0.082 0 -.17" size=".0018" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+                          <geom type="capsule" fromto="-.082 0 -.17 .082 0 -.17" size=".002" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+                          <body name="rotor_b_gimbal" pos="0 0 0">
+                            <joint name="rotor_b_roll" axis="1 0 0" range="-.75 .75" damping=".006" armature=".00003" />
+                            <geom name="rotor_b_roll_ring_0" type="capsule" fromto="0.075 0.0 0 0.07355889603024228 0.014631774151209618 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_1" type="capsule" fromto="0.07355889603024228 0.014631774151209618 0 0.06929096493834651 0.02870125742738173 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_2" type="capsule" fromto="0.06929096493834651 0.02870125742738173 0 0.06236022092269089 0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_3" type="capsule" fromto="0.06236022092269089 0.04166776747647016 0 0.053033008588991064 0.05303300858899106 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_4" type="capsule" fromto="0.053033008588991064 0.05303300858899106 0 0.04166776747647017 0.06236022092269089 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_5" type="capsule" fromto="0.04166776747647017 0.06236022092269089 0 0.028701257427381735 0.06929096493834651 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_6" type="capsule" fromto="0.028701257427381735 0.06929096493834651 0 0.014631774151209625 0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_7" type="capsule" fromto="0.014631774151209625 0.07355889603024228 0 4.592425496802574e-18 0.075 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_8" type="capsule" fromto="4.592425496802574e-18 0.075 0 -0.014631774151209614 0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_9" type="capsule" fromto="-0.014631774151209614 0.07355889603024228 0 -0.028701257427381728 0.06929096493834651 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_10" type="capsule" fromto="-0.028701257427381728 0.06929096493834651 0 -0.04166776747647014 0.0623602209226909 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_11" type="capsule" fromto="-0.04166776747647014 0.0623602209226909 0 -0.05303300858899106 0.053033008588991064 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_12" type="capsule" fromto="-0.05303300858899106 0.053033008588991064 0 -0.0623602209226909 0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_13" type="capsule" fromto="-0.0623602209226909 0.04166776747647016 0 -0.06929096493834651 0.028701257427381742 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_14" type="capsule" fromto="-0.06929096493834651 0.028701257427381742 0 -0.07355889603024228 0.014631774151209646 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_15" type="capsule" fromto="-0.07355889603024228 0.014631774151209646 0 -0.075 9.184850993605149e-18 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_16" type="capsule" fromto="-0.075 9.184850993605149e-18 0 -0.07355889603024228 -0.014631774151209627 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_17" type="capsule" fromto="-0.07355889603024228 -0.014631774151209627 0 -0.06929096493834651 -0.028701257427381725 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_18" type="capsule" fromto="-0.06929096493834651 -0.028701257427381725 0 -0.062360220922690904 -0.04166776747647014 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_19" type="capsule" fromto="-0.062360220922690904 -0.04166776747647014 0 -0.05303300858899108 -0.05303300858899106 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_20" type="capsule" fromto="-0.05303300858899108 -0.05303300858899106 0 -0.04166776747647016 -0.06236022092269089 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_21" type="capsule" fromto="-0.04166776747647016 -0.06236022092269089 0 -0.028701257427381773 -0.06929096493834648 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_22" type="capsule" fromto="-0.028701257427381773 -0.06929096493834648 0 -0.01463177415120965 -0.07355889603024227 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_23" type="capsule" fromto="-0.01463177415120965 -0.07355889603024227 0 -1.3777276490407722e-17 -0.075 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_24" type="capsule" fromto="-1.3777276490407722e-17 -0.075 0 0.014631774151209621 -0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_25" type="capsule" fromto="0.014631774151209621 -0.07355889603024228 0 0.02870125742738175 -0.0692909649383465 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_26" type="capsule" fromto="0.02870125742738175 -0.0692909649383465 0 0.041667767476470136 -0.062360220922690904 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_27" type="capsule" fromto="0.041667767476470136 -0.062360220922690904 0 0.05303300858899105 -0.05303300858899108 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_28" type="capsule" fromto="0.05303300858899105 -0.05303300858899108 0 0.06236022092269089 -0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_29" type="capsule" fromto="0.06236022092269089 -0.04166776747647016 0 0.06929096493834648 -0.028701257427381777 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_30" type="capsule" fromto="0.06929096493834648 -0.028701257427381777 0 0.07355889603024227 -0.014631774151209653 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <geom name="rotor_b_roll_ring_31" type="capsule" fromto="0.07355889603024227 -0.014631774151209653 0 0.075 -1.8369701987210297e-17 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+                            <body name="rotor_b">
+                              <joint name="rotor_b_pitch" axis="0 1 0" range="-.75 .75" damping=".006" armature=".00003" />
+                              <geom name="rotor_b_pitch_ring_0" type="capsule" fromto="0.068 0.0 0 0.06669339906741967 0.013266141897096722 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_1" type="capsule" fromto="0.06669339906741967 0.013266141897096722 0 0.06282380821076751 0.026022473400826106 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_2" type="capsule" fromto="0.06282380821076751 0.026022473400826106 0 0.05653993363657308 0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_3" type="capsule" fromto="0.05653993363657308 0.03777877584533295 0 0.04808326112068524 0.04808326112068523 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_4" type="capsule" fromto="0.04808326112068524 0.04808326112068523 0 0.03777877584533296 0.05653993363657308 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_5" type="capsule" fromto="0.03777877584533296 0.05653993363657308 0 0.02602247340082611 0.06282380821076751 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_6" type="capsule" fromto="0.02602247340082611 0.06282380821076751 0 0.013266141897096727 0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_7" type="capsule" fromto="0.013266141897096727 0.06669339906741967 0 4.163799117101001e-18 0.068 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_8" type="capsule" fromto="4.163799117101001e-18 0.068 0 -0.013266141897096718 0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_9" type="capsule" fromto="-0.013266141897096718 0.06669339906741967 0 -0.026022473400826102 0.06282380821076751 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_10" type="capsule" fromto="-0.026022473400826102 0.06282380821076751 0 -0.037778775845332936 0.056539933636573086 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_11" type="capsule" fromto="-0.037778775845332936 0.056539933636573086 0 -0.04808326112068523 0.04808326112068524 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_12" type="capsule" fromto="-0.04808326112068523 0.04808326112068524 0 -0.056539933636573086 0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_13" type="capsule" fromto="-0.056539933636573086 0.03777877584533295 0 -0.06282380821076751 0.026022473400826116 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_14" type="capsule" fromto="-0.06282380821076751 0.026022473400826116 0 -0.06669339906741967 0.013266141897096746 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_15" type="capsule" fromto="-0.06669339906741967 0.013266141897096746 0 -0.068 8.327598234202002e-18 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_16" type="capsule" fromto="-0.068 8.327598234202002e-18 0 -0.06669339906741967 -0.013266141897096729 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_17" type="capsule" fromto="-0.06669339906741967 -0.013266141897096729 0 -0.06282380821076751 -0.0260224734008261 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_18" type="capsule" fromto="-0.06282380821076751 -0.0260224734008261 0 -0.05653993363657309 -0.037778775845332936 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_19" type="capsule" fromto="-0.05653993363657309 -0.037778775845332936 0 -0.04808326112068525 -0.04808326112068523 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_20" type="capsule" fromto="-0.04808326112068525 -0.04808326112068523 0 -0.03777877584533295 -0.05653993363657308 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_21" type="capsule" fromto="-0.03777877584533295 -0.05653993363657308 0 -0.026022473400826144 -0.06282380821076748 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_22" type="capsule" fromto="-0.026022473400826144 -0.06282380821076748 0 -0.01326614189709675 -0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_23" type="capsule" fromto="-0.01326614189709675 -0.06669339906741967 0 -1.2491397351303003e-17 -0.068 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_24" type="capsule" fromto="-1.2491397351303003e-17 -0.068 0 0.013266141897096725 -0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_25" type="capsule" fromto="0.013266141897096725 -0.06669339906741967 0 0.026022473400826123 -0.0628238082107675 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_26" type="capsule" fromto="0.026022473400826123 -0.0628238082107675 0 0.03777877584533293 -0.05653993363657309 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_27" type="capsule" fromto="0.03777877584533293 -0.05653993363657309 0 0.04808326112068522 -0.04808326112068525 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_28" type="capsule" fromto="0.04808326112068522 -0.04808326112068525 0 0.05653993363657308 -0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_29" type="capsule" fromto="0.05653993363657308 -0.03777877584533295 0 0.06282380821076748 -0.026022473400826147 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_30" type="capsule" fromto="0.06282380821076748 -0.026022473400826147 0 0.06669339906741967 -0.013266141897096753 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom name="rotor_b_pitch_ring_31" type="capsule" fromto="0.06669339906741967 -0.013266141897096753 0 0.068 -1.6655196468404004e-17 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+                              <geom type="capsule" fromto="-.068 0 -.025 .068 0 -.025" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+                              <geom type="capsule" fromto="-0.068 0 -.025 -0.068 0 0" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+                              <geom type="capsule" fromto="0.068 0 -.025 0.068 0 0" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+                              <body name="rotor_b_motor_mount" pos="0 0 -.025">
+                                <geom type="cylinder" size=".01415 .016" mass=".0255" rgba=".9 .5 .15 1" />
+                                <body name="rotor_b_spinning">
+                                  <joint name="rotor_b_spin" axis="0 0 1" limited="false" damping="0" armature="0" />
+                                  <inertial pos="0 0 0.00625" mass="0.016" diaginertia="6.344715266666668e-06 6.344715266666668e-06 6.891430533333334e-06" />
+                                  <geom type="cylinder" size=".014 .012" mass="0" rgba=".85 .55 .2 1" contype="0" conaffinity="0" />
+                                  <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass="0" rgba=".2 .7 .9 .35" contype="0" conaffinity="0" />
+                                  <site name="rotor_b_drag" size=".001" />
+                                </body>
+                              </body>
+                              <site name="rotor_b_thrust" size=".003" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <geom name="rotor_a_connector_-1" type="capsule" fromto="-0.08 0 0 -0.084 0 0" size=".004" mass=".002" rgba=".28 .34 .4 1" />
+      <geom name="rotor_a_connector_1" type="capsule" fromto="0.08 0 0 0.084 0 0" size=".004" mass=".002" rgba=".28 .34 .4 1" />
+      <body name="rotor_a_plane_mount" pos="0 0 0">
+        <geom name="rotor_a_housing_0" type="capsule" fromto="0.082 0.0 0 0.0804243929930649 0.015997406405322517 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_1" type="capsule" fromto="0.0804243929930649 0.015997406405322517 0 0.07575812166592552 0.031380041453937364 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_2" type="capsule" fromto="0.07575812166592552 0.031380041453937364 0 0.06818050820880871 0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_3" type="capsule" fromto="0.06818050820880871 0.045556759107607384 0 0.05798275605729691 0.05798275605729689 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_4" type="capsule" fromto="0.05798275605729691 0.05798275605729689 0 0.04555675910760739 0.06818050820880871 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_5" type="capsule" fromto="0.04555675910760739 0.06818050820880871 0 0.03138004145393737 0.07575812166592552 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_6" type="capsule" fromto="0.03138004145393737 0.07575812166592552 0 0.015997406405322524 0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_7" type="capsule" fromto="0.015997406405322524 0.0804243929930649 0 5.0210518765041486e-18 0.082 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_8" type="capsule" fromto="5.0210518765041486e-18 0.082 0 -0.015997406405322514 0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_9" type="capsule" fromto="-0.015997406405322514 0.0804243929930649 0 -0.03138004145393736 0.07575812166592552 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_10" type="capsule" fromto="-0.03138004145393736 0.07575812166592552 0 -0.04555675910760736 0.06818050820880872 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_11" type="capsule" fromto="-0.04555675910760736 0.06818050820880872 0 -0.05798275605729689 0.05798275605729691 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_12" type="capsule" fromto="-0.05798275605729689 0.05798275605729691 0 -0.06818050820880872 0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_13" type="capsule" fromto="-0.06818050820880872 0.045556759107607384 0 -0.07575812166592552 0.03138004145393737 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_14" type="capsule" fromto="-0.07575812166592552 0.03138004145393737 0 -0.0804243929930649 0.015997406405322545 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_15" type="capsule" fromto="-0.0804243929930649 0.015997406405322545 0 -0.082 1.0042103753008297e-17 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_16" type="capsule" fromto="-0.082 1.0042103753008297e-17 0 -0.0804243929930649 -0.015997406405322528 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_17" type="capsule" fromto="-0.0804243929930649 -0.015997406405322528 0 -0.07575812166592552 -0.03138004145393736 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_18" type="capsule" fromto="-0.07575812166592552 -0.03138004145393736 0 -0.06818050820880873 -0.04555675910760736 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_19" type="capsule" fromto="-0.06818050820880873 -0.04555675910760736 0 -0.057982756057296914 -0.05798275605729689 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_20" type="capsule" fromto="-0.057982756057296914 -0.05798275605729689 0 -0.045556759107607384 -0.06818050820880871 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_21" type="capsule" fromto="-0.045556759107607384 -0.06818050820880871 0 -0.031380041453937406 -0.07575812166592549 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_22" type="capsule" fromto="-0.031380041453937406 -0.07575812166592549 0 -0.015997406405322552 -0.08042439299306489 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_23" type="capsule" fromto="-0.015997406405322552 -0.08042439299306489 0 -1.5063155629512445e-17 -0.082 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_24" type="capsule" fromto="-1.5063155629512445e-17 -0.082 0 0.01599740640532252 -0.0804243929930649 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_25" type="capsule" fromto="0.01599740640532252 -0.0804243929930649 0 0.031380041453937385 -0.0757581216659255 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_26" type="capsule" fromto="0.031380041453937385 -0.0757581216659255 0 0.045556759107607356 -0.06818050820880873 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_27" type="capsule" fromto="0.045556759107607356 -0.06818050820880873 0 0.057982756057296886 -0.057982756057296914 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_28" type="capsule" fromto="0.057982756057296886 -0.057982756057296914 0 0.06818050820880871 -0.045556759107607384 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_29" type="capsule" fromto="0.06818050820880871 -0.045556759107607384 0 0.07575812166592549 -0.03138004145393741 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_30" type="capsule" fromto="0.07575812166592549 -0.03138004145393741 0 0.08042439299306489 -0.015997406405322556 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom name="rotor_a_housing_31" type="capsule" fromto="0.08042439299306489 -0.015997406405322556 0 0.082 -2.0084207506016594e-17 0" size=".002" mass="0.00025" rgba=".28 .34 .4 1" />
+        <geom type="capsule" fromto="-0.082 0 0 -0.082 0 -.17" size=".0018" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+        <geom type="capsule" fromto="0.082 0 0 0.082 0 -.17" size=".0018" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+        <geom type="capsule" fromto="-.082 0 -.17 .082 0 -.17" size=".002" mass="0" rgba=".35 .4 .46 1" contype="0" conaffinity="0" />
+        <body name="rotor_a_gimbal" pos="0 0 0">
+          <joint name="rotor_a_roll" axis="1 0 0" range="-.75 .75" damping=".006" armature=".00003" />
+          <geom name="rotor_a_roll_ring_0" type="capsule" fromto="0.075 0.0 0 0.07355889603024228 0.014631774151209618 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_1" type="capsule" fromto="0.07355889603024228 0.014631774151209618 0 0.06929096493834651 0.02870125742738173 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_2" type="capsule" fromto="0.06929096493834651 0.02870125742738173 0 0.06236022092269089 0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_3" type="capsule" fromto="0.06236022092269089 0.04166776747647016 0 0.053033008588991064 0.05303300858899106 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_4" type="capsule" fromto="0.053033008588991064 0.05303300858899106 0 0.04166776747647017 0.06236022092269089 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_5" type="capsule" fromto="0.04166776747647017 0.06236022092269089 0 0.028701257427381735 0.06929096493834651 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_6" type="capsule" fromto="0.028701257427381735 0.06929096493834651 0 0.014631774151209625 0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_7" type="capsule" fromto="0.014631774151209625 0.07355889603024228 0 4.592425496802574e-18 0.075 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_8" type="capsule" fromto="4.592425496802574e-18 0.075 0 -0.014631774151209614 0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_9" type="capsule" fromto="-0.014631774151209614 0.07355889603024228 0 -0.028701257427381728 0.06929096493834651 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_10" type="capsule" fromto="-0.028701257427381728 0.06929096493834651 0 -0.04166776747647014 0.0623602209226909 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_11" type="capsule" fromto="-0.04166776747647014 0.0623602209226909 0 -0.05303300858899106 0.053033008588991064 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_12" type="capsule" fromto="-0.05303300858899106 0.053033008588991064 0 -0.0623602209226909 0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_13" type="capsule" fromto="-0.0623602209226909 0.04166776747647016 0 -0.06929096493834651 0.028701257427381742 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_14" type="capsule" fromto="-0.06929096493834651 0.028701257427381742 0 -0.07355889603024228 0.014631774151209646 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_15" type="capsule" fromto="-0.07355889603024228 0.014631774151209646 0 -0.075 9.184850993605149e-18 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_16" type="capsule" fromto="-0.075 9.184850993605149e-18 0 -0.07355889603024228 -0.014631774151209627 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_17" type="capsule" fromto="-0.07355889603024228 -0.014631774151209627 0 -0.06929096493834651 -0.028701257427381725 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_18" type="capsule" fromto="-0.06929096493834651 -0.028701257427381725 0 -0.062360220922690904 -0.04166776747647014 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_19" type="capsule" fromto="-0.062360220922690904 -0.04166776747647014 0 -0.05303300858899108 -0.05303300858899106 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_20" type="capsule" fromto="-0.05303300858899108 -0.05303300858899106 0 -0.04166776747647016 -0.06236022092269089 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_21" type="capsule" fromto="-0.04166776747647016 -0.06236022092269089 0 -0.028701257427381773 -0.06929096493834648 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_22" type="capsule" fromto="-0.028701257427381773 -0.06929096493834648 0 -0.01463177415120965 -0.07355889603024227 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_23" type="capsule" fromto="-0.01463177415120965 -0.07355889603024227 0 -1.3777276490407722e-17 -0.075 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_24" type="capsule" fromto="-1.3777276490407722e-17 -0.075 0 0.014631774151209621 -0.07355889603024228 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_25" type="capsule" fromto="0.014631774151209621 -0.07355889603024228 0 0.02870125742738175 -0.0692909649383465 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_26" type="capsule" fromto="0.02870125742738175 -0.0692909649383465 0 0.041667767476470136 -0.062360220922690904 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_27" type="capsule" fromto="0.041667767476470136 -0.062360220922690904 0 0.05303300858899105 -0.05303300858899108 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_28" type="capsule" fromto="0.05303300858899105 -0.05303300858899108 0 0.06236022092269089 -0.04166776747647016 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_29" type="capsule" fromto="0.06236022092269089 -0.04166776747647016 0 0.06929096493834648 -0.028701257427381777 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_30" type="capsule" fromto="0.06929096493834648 -0.028701257427381777 0 0.07355889603024227 -0.014631774151209653 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <geom name="rotor_a_roll_ring_31" type="capsule" fromto="0.07355889603024227 -0.014631774151209653 0 0.075 -1.8369701987210297e-17 0" size=".002" mass="0.00078125" rgba=".5 .55 .6 1" />
+          <body name="rotor_a">
+            <joint name="rotor_a_pitch" axis="0 1 0" range="-.75 .75" damping=".006" armature=".00003" />
+            <geom name="rotor_a_pitch_ring_0" type="capsule" fromto="0.068 0.0 0 0.06669339906741967 0.013266141897096722 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_1" type="capsule" fromto="0.06669339906741967 0.013266141897096722 0 0.06282380821076751 0.026022473400826106 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_2" type="capsule" fromto="0.06282380821076751 0.026022473400826106 0 0.05653993363657308 0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_3" type="capsule" fromto="0.05653993363657308 0.03777877584533295 0 0.04808326112068524 0.04808326112068523 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_4" type="capsule" fromto="0.04808326112068524 0.04808326112068523 0 0.03777877584533296 0.05653993363657308 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_5" type="capsule" fromto="0.03777877584533296 0.05653993363657308 0 0.02602247340082611 0.06282380821076751 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_6" type="capsule" fromto="0.02602247340082611 0.06282380821076751 0 0.013266141897096727 0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_7" type="capsule" fromto="0.013266141897096727 0.06669339906741967 0 4.163799117101001e-18 0.068 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_8" type="capsule" fromto="4.163799117101001e-18 0.068 0 -0.013266141897096718 0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_9" type="capsule" fromto="-0.013266141897096718 0.06669339906741967 0 -0.026022473400826102 0.06282380821076751 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_10" type="capsule" fromto="-0.026022473400826102 0.06282380821076751 0 -0.037778775845332936 0.056539933636573086 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_11" type="capsule" fromto="-0.037778775845332936 0.056539933636573086 0 -0.04808326112068523 0.04808326112068524 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_12" type="capsule" fromto="-0.04808326112068523 0.04808326112068524 0 -0.056539933636573086 0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_13" type="capsule" fromto="-0.056539933636573086 0.03777877584533295 0 -0.06282380821076751 0.026022473400826116 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_14" type="capsule" fromto="-0.06282380821076751 0.026022473400826116 0 -0.06669339906741967 0.013266141897096746 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_15" type="capsule" fromto="-0.06669339906741967 0.013266141897096746 0 -0.068 8.327598234202002e-18 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_16" type="capsule" fromto="-0.068 8.327598234202002e-18 0 -0.06669339906741967 -0.013266141897096729 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_17" type="capsule" fromto="-0.06669339906741967 -0.013266141897096729 0 -0.06282380821076751 -0.0260224734008261 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_18" type="capsule" fromto="-0.06282380821076751 -0.0260224734008261 0 -0.05653993363657309 -0.037778775845332936 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_19" type="capsule" fromto="-0.05653993363657309 -0.037778775845332936 0 -0.04808326112068525 -0.04808326112068523 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_20" type="capsule" fromto="-0.04808326112068525 -0.04808326112068523 0 -0.03777877584533295 -0.05653993363657308 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_21" type="capsule" fromto="-0.03777877584533295 -0.05653993363657308 0 -0.026022473400826144 -0.06282380821076748 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_22" type="capsule" fromto="-0.026022473400826144 -0.06282380821076748 0 -0.01326614189709675 -0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_23" type="capsule" fromto="-0.01326614189709675 -0.06669339906741967 0 -1.2491397351303003e-17 -0.068 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_24" type="capsule" fromto="-1.2491397351303003e-17 -0.068 0 0.013266141897096725 -0.06669339906741967 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_25" type="capsule" fromto="0.013266141897096725 -0.06669339906741967 0 0.026022473400826123 -0.0628238082107675 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_26" type="capsule" fromto="0.026022473400826123 -0.0628238082107675 0 0.03777877584533293 -0.05653993363657309 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_27" type="capsule" fromto="0.03777877584533293 -0.05653993363657309 0 0.04808326112068522 -0.04808326112068525 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_28" type="capsule" fromto="0.04808326112068522 -0.04808326112068525 0 0.05653993363657308 -0.03777877584533295 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_29" type="capsule" fromto="0.05653993363657308 -0.03777877584533295 0 0.06282380821076748 -0.026022473400826147 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_30" type="capsule" fromto="0.06282380821076748 -0.026022473400826147 0 0.06669339906741967 -0.013266141897096753 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom name="rotor_a_pitch_ring_31" type="capsule" fromto="0.06669339906741967 -0.013266141897096753 0 0.068 -1.6655196468404004e-17 0" size=".002" mass="0.00078125" rgba=".55 .62 .68 1" />
+            <geom type="capsule" fromto="-.068 0 -.025 .068 0 -.025" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+            <geom type="capsule" fromto="-0.068 0 -.025 -0.068 0 0" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+            <geom type="capsule" fromto="0.068 0 -.025 0.068 0 0" size=".0015" mass="0" rgba=".55 .62 .68 1" contype="0" conaffinity="0" />
+            <body name="rotor_a_motor_mount" pos="0 0 -.025">
+              <geom type="cylinder" size=".01415 .016" mass=".0255" rgba=".9 .5 .15 1" />
+              <body name="rotor_a_spinning">
+                <joint name="rotor_a_spin" axis="0 0 1" limited="false" damping="0" armature="0" />
+                <inertial pos="0 0 0.00625" mass="0.016" diaginertia="6.344715266666668e-06 6.344715266666668e-06 6.891430533333334e-06" />
+                <geom type="cylinder" size=".014 .012" mass="0" rgba=".85 .55 .2 1" contype="0" conaffinity="0" />
+                <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass="0" rgba=".2 .7 .9 .35" contype="0" conaffinity="0" />
+                <site name="rotor_a_drag" size=".001" />
+              </body>
+            </body>
+            <site name="rotor_a_thrust" size=".003" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_spool_0_x_motor" joint="left_spool_0_x" />
+    <motor name="left_spool_0_y_motor" joint="left_spool_0_y" />
+    <motor name="left_spool_1_x_motor" joint="left_spool_1_x" />
+    <motor name="left_spool_1_y_motor" joint="left_spool_1_y" />
+    <motor name="left_cable_0_x_plus_pull" tendon="left_cable_0_x_plus" ctrlrange="-80 0" />
+    <motor name="left_cable_0_x_minus_pull" tendon="left_cable_0_x_minus" ctrlrange="-80 0" />
+    <motor name="left_cable_0_y_plus_pull" tendon="left_cable_0_y_plus" ctrlrange="-80 0" />
+    <motor name="left_cable_0_y_minus_pull" tendon="left_cable_0_y_minus" ctrlrange="-80 0" />
+    <motor name="left_cable_1_x_plus_pull" tendon="left_cable_1_x_plus" ctrlrange="-80 0" />
+    <motor name="left_cable_1_x_minus_pull" tendon="left_cable_1_x_minus" ctrlrange="-80 0" />
+    <motor name="left_cable_1_y_plus_pull" tendon="left_cable_1_y_plus" ctrlrange="-80 0" />
+    <motor name="left_cable_1_y_minus_pull" tendon="left_cable_1_y_minus" ctrlrange="-80 0" />
+    <motor name="middle_spool_0_x_motor" joint="middle_spool_0_x" />
+    <motor name="middle_spool_0_y_motor" joint="middle_spool_0_y" />
+    <motor name="middle_spool_1_x_motor" joint="middle_spool_1_x" />
+    <motor name="middle_spool_1_y_motor" joint="middle_spool_1_y" />
+    <motor name="middle_cable_0_x_plus_pull" tendon="middle_cable_0_x_plus" ctrlrange="-80 0" />
+    <motor name="middle_cable_0_x_minus_pull" tendon="middle_cable_0_x_minus" ctrlrange="-80 0" />
+    <motor name="middle_cable_0_y_plus_pull" tendon="middle_cable_0_y_plus" ctrlrange="-80 0" />
+    <motor name="middle_cable_0_y_minus_pull" tendon="middle_cable_0_y_minus" ctrlrange="-80 0" />
+    <motor name="middle_cable_1_x_plus_pull" tendon="middle_cable_1_x_plus" ctrlrange="-80 0" />
+    <motor name="middle_cable_1_x_minus_pull" tendon="middle_cable_1_x_minus" ctrlrange="-80 0" />
+    <motor name="middle_cable_1_y_plus_pull" tendon="middle_cable_1_y_plus" ctrlrange="-80 0" />
+    <motor name="middle_cable_1_y_minus_pull" tendon="middle_cable_1_y_minus" ctrlrange="-80 0" />
+    <motor name="right_spool_0_x_motor" joint="right_spool_0_x" />
+    <motor name="right_spool_0_y_motor" joint="right_spool_0_y" />
+    <motor name="right_spool_1_x_motor" joint="right_spool_1_x" />
+    <motor name="right_spool_1_y_motor" joint="right_spool_1_y" />
+    <motor name="right_cable_0_x_plus_pull" tendon="right_cable_0_x_plus" ctrlrange="-80 0" />
+    <motor name="right_cable_0_x_minus_pull" tendon="right_cable_0_x_minus" ctrlrange="-80 0" />
+    <motor name="right_cable_0_y_plus_pull" tendon="right_cable_0_y_plus" ctrlrange="-80 0" />
+    <motor name="right_cable_0_y_minus_pull" tendon="right_cable_0_y_minus" ctrlrange="-80 0" />
+    <motor name="right_cable_1_x_plus_pull" tendon="right_cable_1_x_plus" ctrlrange="-80 0" />
+    <motor name="right_cable_1_x_minus_pull" tendon="right_cable_1_x_minus" ctrlrange="-80 0" />
+    <motor name="right_cable_1_y_plus_pull" tendon="right_cable_1_y_plus" ctrlrange="-80 0" />
+    <motor name="right_cable_1_y_minus_pull" tendon="right_cable_1_y_minus" ctrlrange="-80 0" />
+    <motor name="rotor_a_force" site="rotor_a_thrust" gear="0 0 1 0 0 0" />
+    <motor name="rotor_a_reaction" site="rotor_a_drag" gear="0 0 0 0 0 1" />
+    <motor name="rotor_a_spin_motor" joint="rotor_a_spin" />
+    <position name="rotor_a_roll_servo" joint="rotor_a_roll" kp="2" kv=".06" ctrlrange="-.75 .75" forcerange="-.4 .4" />
+    <position name="rotor_a_pitch_servo" joint="rotor_a_pitch" kp="2" kv=".06" ctrlrange="-.75 .75" forcerange="-.4 .4" />
+    <motor name="rotor_b_force" site="rotor_b_thrust" gear="0 0 1 0 0 0" />
+    <motor name="rotor_b_reaction" site="rotor_b_drag" gear="0 0 0 0 0 -1" />
+    <motor name="rotor_b_spin_motor" joint="rotor_b_spin" />
+    <position name="rotor_b_roll_servo" joint="rotor_b_roll" kp="2" kv=".06" ctrlrange="-.75 .75" forcerange="-.4 .4" />
+    <position name="rotor_b_pitch_servo" joint="rotor_b_pitch" kp="2" kv=".06" ctrlrange="-.75 .75" forcerange="-.4 .4" />
+  </actuator>
+  <tendon>
+    <spatial name="left_cable_0_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_x_plus_0" />
+      <site site="left_x_plus_1" />
+      <site site="left_x_plus_2" />
+      <site site="left_x_plus_3" />
+    </spatial>
+    <spatial name="left_cable_0_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_x_minus_0" />
+      <site site="left_x_minus_1" />
+      <site site="left_x_minus_2" />
+      <site site="left_x_minus_3" />
+    </spatial>
+    <spatial name="left_cable_0_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_y_plus_0" />
+      <site site="left_y_plus_1" />
+      <site site="left_y_plus_2" />
+      <site site="left_y_plus_3" />
+    </spatial>
+    <spatial name="left_cable_0_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_y_minus_0" />
+      <site site="left_y_minus_1" />
+      <site site="left_y_minus_2" />
+      <site site="left_y_minus_3" />
+    </spatial>
+    <spatial name="left_cable_1_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_x_plus_0" />
+      <site site="left_x_plus_1" />
+      <site site="left_x_plus_2" />
+      <site site="left_x_plus_3" />
+      <site site="left_x_plus_4" />
+      <site site="left_x_plus_5" />
+      <site site="left_x_plus_6" />
+    </spatial>
+    <spatial name="left_cable_1_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_x_minus_0" />
+      <site site="left_x_minus_1" />
+      <site site="left_x_minus_2" />
+      <site site="left_x_minus_3" />
+      <site site="left_x_minus_4" />
+      <site site="left_x_minus_5" />
+      <site site="left_x_minus_6" />
+    </spatial>
+    <spatial name="left_cable_1_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_y_plus_0" />
+      <site site="left_y_plus_1" />
+      <site site="left_y_plus_2" />
+      <site site="left_y_plus_3" />
+      <site site="left_y_plus_4" />
+      <site site="left_y_plus_5" />
+      <site site="left_y_plus_6" />
+    </spatial>
+    <spatial name="left_cable_1_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="left_y_minus_0" />
+      <site site="left_y_minus_1" />
+      <site site="left_y_minus_2" />
+      <site site="left_y_minus_3" />
+      <site site="left_y_minus_4" />
+      <site site="left_y_minus_5" />
+      <site site="left_y_minus_6" />
+    </spatial>
+    <spatial name="middle_cable_0_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_x_plus_0" />
+      <site site="middle_x_plus_1" />
+      <site site="middle_x_plus_2" />
+      <site site="middle_x_plus_3" />
+    </spatial>
+    <spatial name="middle_cable_0_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_x_minus_0" />
+      <site site="middle_x_minus_1" />
+      <site site="middle_x_minus_2" />
+      <site site="middle_x_minus_3" />
+    </spatial>
+    <spatial name="middle_cable_0_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_y_plus_0" />
+      <site site="middle_y_plus_1" />
+      <site site="middle_y_plus_2" />
+      <site site="middle_y_plus_3" />
+    </spatial>
+    <spatial name="middle_cable_0_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_y_minus_0" />
+      <site site="middle_y_minus_1" />
+      <site site="middle_y_minus_2" />
+      <site site="middle_y_minus_3" />
+    </spatial>
+    <spatial name="middle_cable_1_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_x_plus_0" />
+      <site site="middle_x_plus_1" />
+      <site site="middle_x_plus_2" />
+      <site site="middle_x_plus_3" />
+      <site site="middle_x_plus_4" />
+      <site site="middle_x_plus_5" />
+      <site site="middle_x_plus_6" />
+    </spatial>
+    <spatial name="middle_cable_1_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_x_minus_0" />
+      <site site="middle_x_minus_1" />
+      <site site="middle_x_minus_2" />
+      <site site="middle_x_minus_3" />
+      <site site="middle_x_minus_4" />
+      <site site="middle_x_minus_5" />
+      <site site="middle_x_minus_6" />
+    </spatial>
+    <spatial name="middle_cable_1_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_y_plus_0" />
+      <site site="middle_y_plus_1" />
+      <site site="middle_y_plus_2" />
+      <site site="middle_y_plus_3" />
+      <site site="middle_y_plus_4" />
+      <site site="middle_y_plus_5" />
+      <site site="middle_y_plus_6" />
+    </spatial>
+    <spatial name="middle_cable_1_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="middle_y_minus_0" />
+      <site site="middle_y_minus_1" />
+      <site site="middle_y_minus_2" />
+      <site site="middle_y_minus_3" />
+      <site site="middle_y_minus_4" />
+      <site site="middle_y_minus_5" />
+      <site site="middle_y_minus_6" />
+    </spatial>
+    <spatial name="right_cable_0_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_x_plus_0" />
+      <site site="right_x_plus_1" />
+      <site site="right_x_plus_2" />
+      <site site="right_x_plus_3" />
+    </spatial>
+    <spatial name="right_cable_0_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_x_minus_0" />
+      <site site="right_x_minus_1" />
+      <site site="right_x_minus_2" />
+      <site site="right_x_minus_3" />
+    </spatial>
+    <spatial name="right_cable_0_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_y_plus_0" />
+      <site site="right_y_plus_1" />
+      <site site="right_y_plus_2" />
+      <site site="right_y_plus_3" />
+    </spatial>
+    <spatial name="right_cable_0_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_y_minus_0" />
+      <site site="right_y_minus_1" />
+      <site site="right_y_minus_2" />
+      <site site="right_y_minus_3" />
+    </spatial>
+    <spatial name="right_cable_1_x_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_x_plus_0" />
+      <site site="right_x_plus_1" />
+      <site site="right_x_plus_2" />
+      <site site="right_x_plus_3" />
+      <site site="right_x_plus_4" />
+      <site site="right_x_plus_5" />
+      <site site="right_x_plus_6" />
+    </spatial>
+    <spatial name="right_cable_1_x_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_x_minus_0" />
+      <site site="right_x_minus_1" />
+      <site site="right_x_minus_2" />
+      <site site="right_x_minus_3" />
+      <site site="right_x_minus_4" />
+      <site site="right_x_minus_5" />
+      <site site="right_x_minus_6" />
+    </spatial>
+    <spatial name="right_cable_1_y_plus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_y_plus_0" />
+      <site site="right_y_plus_1" />
+      <site site="right_y_plus_2" />
+      <site site="right_y_plus_3" />
+      <site site="right_y_plus_4" />
+      <site site="right_y_plus_5" />
+      <site site="right_y_plus_6" />
+    </spatial>
+    <spatial name="right_cable_1_y_minus" width=".0005" rgba=".95 .6 .15 1">
+      <site site="right_y_minus_0" />
+      <site site="right_y_minus_1" />
+      <site site="right_y_minus_2" />
+      <site site="right_y_minus_3" />
+      <site site="right_y_minus_4" />
+      <site site="right_y_minus_5" />
+      <site site="right_y_minus_6" />
+    </spatial>
+  </tendon>
+  <sensor>
+    <gyro name="gyro" site="imu" />
+    <accelerometer name="imu_accel" site="imu" />
+    <gyro name="left_imu_gyro" site="left_imu" />
+    <accelerometer name="left_imu_accel" site="left_imu" />
+    <gyro name="middle_imu_gyro" site="middle_imu" />
+    <accelerometer name="middle_imu_accel" site="middle_imu" />
+    <gyro name="right_imu_gyro" site="right_imu" />
+    <accelerometer name="right_imu_accel" site="right_imu" />
+  </sensor>
+  <equality>
+    <connect name="compact_latch" site1="left_imu" site2="right_imu" active="false" solref=".02 1" solimp=".95 .99 .001" />
+  </equality>
+</mujoco>

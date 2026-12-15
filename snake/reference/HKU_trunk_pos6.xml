@@ -1,0 +1,213 @@
+<mujoco model="soft_robot_trunk_pos6">
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="RK4"/>
+
+  <visual>
+    <headlight ambient="0.22 0.24 0.27" diffuse="0.55 0.55 0.6" specular="0.15 0.15 0.18" active="1"/>
+    <rgba haze="0.92 0.95 1 1"/>
+    <global offwidth="1920" offheight="1080"/>
+  </visual>
+
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.35 0.55 0.85" rgb2="0.95 0.97 1" width="800" height="800"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="1 1 1" rgb2="0.72 0.84 0.98"/>
+    <material name="mat_grid" texture="grid" texrepeat="12 12" texuniform="true" reflectance="0.02"/>
+  </asset>
+
+  <default>
+    <joint damping="2000.0" armature="2.0" stiffness="0.0"/>
+    <geom density="1000" contype="1" conaffinity="1" friction="1.5 0.08 0.02"
+          solimp="0.85 0.95 0.004" solref="0.03 2.0"/>
+  </default>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="5 5 0.1" material="mat_grid"/>
+
+    <light name="spot_arm" pos="0.55 0.35 1.15" dir="-0.45 -0.28 -0.85" diffuse="0.55 0.55 0.6" specular="0.2 0.2 0.24" cutoff="55" exponent="12"/>
+    <light name="fill_arm" pos="-0.5 0.4 0.95" dir="0.42 -0.32 -0.85" diffuse="0.22 0.24 0.28" specular="0.08 0.08 0.1"/>
+    <light name="back_rim" pos="0 -0.85 0.55" dir="0 0.92 -0.35" diffuse="0.14 0.15 0.18" specular="0.1 0.1 0.12"/>
+
+    <geom name="frame_center_cross_x" type="capsule" fromto="-0.25 0 0.001 0.25 0 0.001" size="0.0012" rgba="0.92 0.94 0.98 0.55" contype="0" conaffinity="0"/>
+    <geom name="frame_center_cross_y" type="capsule" fromto="0 -0.25 0.001 0 0.25 0.001" size="0.0012" rgba="0.92 0.94 0.98 0.55" contype="0" conaffinity="0"/>
+
+    <body name="tennis_ball" pos="0.06 0.06 0.3490">
+      <freejoint name="tennis_ball_free"/>
+      <inertial pos="0 0 0" mass="0.25" diaginertia="0.00011 0.00011 0.00011"/>
+      <geom name="tennis_ball_geom" type="sphere" size="0.0390"
+            contype="1" conaffinity="2"
+            rgba="0.82 0.98 0.28 1" friction="40.0 5.0 1.0"
+            solimp="0.88 0.96 0.003" solref="0.045 2.5" condim="4"/>
+    </body>
+
+    <body name="base_body" pos="0.0000 0.0000 0.7000">
+      <inertial pos="0 0 0" mass="0.2" diaginertia="0.001 0.001 0.001"/>
+      <joint name="joint_z_1" type="hinge" axis="0 0 1" range="-3.1416 3.1416"/>
+      <geom name="base_disk_0" type="cylinder" pos="0 0 0" size="0.06 0.005" rgba="0.3 0.3 0.3 1" contype="4" conaffinity="4"/>
+      <body name="link_1" pos="0 0 -0.005">
+        <body name="rod2_1" pos="0 0 0">
+          <joint name="joint_x_1" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+          <geom name="rod2_geom_1" type="cylinder" fromto="0 0 0 0 0 -0.0412500" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+          <geom name="end_disk_1" type="cylinder" pos="0 0 -0.0412500" size="0.0300 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+          <body name="link_2" pos="0 0 -0.0412500">
+            <body name="rod2_2" pos="0 0 0">
+              <joint name="joint_x_2" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+              <geom name="rod2_geom_2" type="cylinder" fromto="0 0 0 0 0 -0.0412500" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+              <geom name="end_disk_2" type="cylinder" pos="0 0 -0.0412500" size="0.0290 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+              <body name="link_3" pos="0 0 -0.0412500">
+                <body name="rod2_3" pos="0 0 0">
+                  <joint name="joint_x_3" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                  <geom name="rod2_geom_3" type="cylinder" fromto="0 0 0 0 0 -0.0412500" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                  <geom name="end_disk_3" type="cylinder" pos="0 0 -0.0412500" size="0.0280 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                  <body name="link_4" pos="0 0 -0.0412500">
+                    <body name="rod2_4" pos="0 0 0">
+                      <joint name="joint_x_4" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                      <geom name="rod2_geom_4" type="cylinder" fromto="0 0 0 0 0 -0.0412500" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                      <geom name="end_disk_4" type="cylinder" pos="0 0 -0.0412500" size="0.0270 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                      <body name="link_5" pos="0 0 -0.0412500">
+                        <inertial pos="0 0 0" mass="0.02" diaginertia="0.0001 0.0001 0.0001"/>
+                        <joint name="joint_z_5" type="hinge" axis="0 0 1" range="-3.1416 3.1416"/>
+                        <body name="rod2_5" pos="0 0 0">
+                          <joint name="joint_x_5" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                          <geom name="rod2_geom_5" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                          <geom name="end_disk_5" type="cylinder" pos="0 0 -0.0375000" size="0.0260 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                          <body name="link_6" pos="0 0 -0.0375000">
+                            <body name="rod2_6" pos="0 0 0">
+                              <joint name="joint_x_6" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                              <geom name="rod2_geom_6" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                              <geom name="end_disk_6" type="cylinder" pos="0 0 -0.0375000" size="0.0250 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                              <body name="link_7" pos="0 0 -0.0375000">
+                                <body name="rod2_7" pos="0 0 0">
+                                  <joint name="joint_x_7" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                  <geom name="rod2_geom_7" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                  <geom name="end_disk_7" type="cylinder" pos="0 0 -0.0375000" size="0.0240 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                  <body name="link_8" pos="0 0 -0.0375000">
+                                    <body name="rod2_8" pos="0 0 0">
+                                      <joint name="joint_x_8" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                      <geom name="rod2_geom_8" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                      <geom name="end_disk_8" type="cylinder" pos="0 0 -0.0375000" size="0.0230 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                      <body name="link_9" pos="0 0 -0.0375000">
+                                        <body name="rod2_9" pos="0 0 0">
+                                          <joint name="joint_x_9" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                          <geom name="rod2_geom_9" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                          <geom name="end_disk_9" type="cylinder" pos="0 0 -0.0375000" size="0.0220 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                          <body name="link_10" pos="0 0 -0.0375000">
+                                            <body name="rod2_10" pos="0 0 0">
+                                              <joint name="joint_x_10" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                              <geom name="rod2_geom_10" type="cylinder" fromto="0 0 0 0 0 -0.0375000" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                              <geom name="end_disk_10" type="cylinder" pos="0 0 -0.0375000" size="0.0210 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                              <body name="link_11" pos="0 0 -0.0375000">
+                                                <inertial pos="0 0 0" mass="0.02" diaginertia="0.0001 0.0001 0.0001"/>
+                                                <joint name="joint_z_11" type="hinge" axis="0 0 1" range="-3.1416 3.1416"/>
+                                                <body name="rod2_11" pos="0 0 0">
+                                                  <joint name="joint_x_11" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                  <geom name="rod2_geom_11" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                  <geom name="end_disk_11" type="cylinder" pos="0 0 -0.0416667" size="0.0200 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                  <body name="link_12" pos="0 0 -0.0416667">
+                                                    <body name="rod2_12" pos="0 0 0">
+                                                      <joint name="joint_x_12" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                      <geom name="rod2_geom_12" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                      <geom name="end_disk_12" type="cylinder" pos="0 0 -0.0416667" size="0.0190 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                      <body name="link_13" pos="0 0 -0.0416667">
+                                                        <body name="rod2_13" pos="0 0 0">
+                                                          <joint name="joint_x_13" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                          <geom name="rod2_geom_13" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                          <geom name="end_disk_13" type="cylinder" pos="0 0 -0.0416667" size="0.0180 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                          <body name="link_14" pos="0 0 -0.0416667">
+                                                            <body name="rod2_14" pos="0 0 0">
+                                                              <joint name="joint_x_14" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                              <geom name="rod2_geom_14" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                              <geom name="end_disk_14" type="cylinder" pos="0 0 -0.0416667" size="0.0170 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                              <body name="link_15" pos="0 0 -0.0416667">
+                                                                <body name="rod2_15" pos="0 0 0">
+                                                                  <joint name="joint_x_15" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                                  <geom name="rod2_geom_15" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                                  <geom name="end_disk_15" type="cylinder" pos="0 0 -0.0416667" size="0.0160 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                                  <body name="link_16" pos="0 0 -0.0416667">
+                                                                    <body name="rod2_16" pos="0 0 0">
+                                                                      <joint name="joint_x_16" type="hinge" axis="1 0 0" range="-1.5708 1.5708"/>
+                                                                      <geom name="rod2_geom_16" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size="0.001" contype="4" conaffinity="4" rgba="0.5 0.2 0.8 1"/>
+                                                                      <geom name="end_disk_16" type="cylinder" pos="0 0 -0.0416667" size="0.0150 0.005" contype="4" conaffinity="4" rgba="0.1 0.1 0.1 0.6"/>
+                                                                    </body>
+                                                                  </body>
+                                                                </body>
+                                                              </body>
+                                                            </body>
+                                                          </body>
+                                                        </body>
+                                                      </body>
+                                                    </body>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <!-- Hidden command joints (1 joint / body). ctrl[i] = target rad. -->
+    <body name="cmd_theta1_body" pos="-0.550 0.000 0.550">
+      <joint name="cmd_theta1" type="hinge" axis="0 0 1" range="-0.488692 0.488692" ref="0.174533"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="cmd_theta2_body" pos="-0.550 0.010 0.550">
+      <joint name="cmd_theta2" type="hinge" axis="0 0 1" range="-1.134464 1.134464" ref="0.436332"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="cmd_theta3_body" pos="-0.550 0.020 0.550">
+      <joint name="cmd_theta3" type="hinge" axis="0 0 1" range="-5.585054 5.585054" ref="2.094395"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="cmd_phi1_body" pos="-0.550 0.030 0.550">
+      <joint name="cmd_phi1" type="hinge" axis="0 0 1" range="-3.141593 3.141593" ref="0.000000"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="cmd_phi2_body" pos="-0.550 0.040 0.550">
+      <joint name="cmd_phi2" type="hinge" axis="0 0 1" range="-3.141593 3.141593" ref="0.000000"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="cmd_phi3_body" pos="-0.550 0.050 0.550">
+      <joint name="cmd_phi3" type="hinge" axis="0 0 1" range="-3.141593 3.141593" ref="0.000000"/>
+      <geom type="sphere" size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="tennis_ball_geom" geom2="floor" condim="4"
+          solref="0.008 1.0" solimp="0.97 0.999 0.001"
+          friction="3.0 3.0 0.005 0.0001 0.0001"/>
+  </contact>
+
+  <actuator>
+    <!-- Absolute position: data.ctrl[i] = target angle (radians). -->
+    <position name="pos_theta1" joint="cmd_theta1" kp="8000" kv="800"
+              ctrlrange="-0.488692 0.488692"/>
+    <position name="pos_theta2" joint="cmd_theta2" kp="8000" kv="800"
+              ctrlrange="-1.134464 1.134464"/>
+    <position name="pos_theta3" joint="cmd_theta3" kp="8000" kv="800"
+              ctrlrange="-5.585054 5.585054"/>
+    <position name="pos_phi1" joint="cmd_phi1" kp="8000" kv="800"
+              ctrlrange="-3.141593 3.141593"/>
+    <position name="pos_phi2" joint="cmd_phi2" kp="8000" kv="800"
+              ctrlrange="-3.141593 3.141593"/>
+    <position name="pos_phi3" joint="cmd_phi3" kp="8000" kv="800"
+              ctrlrange="-3.141593 3.141593"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.06 0.06 0.2925 1 0 0 0 0 -0.043633231 -0.043633231 -0.043633231 -0.043633231 0 -0.072722052 -0.072722052 -0.072722052 -0.072722052 -0.072722052 -0.072722052 0 -0.34906585 -0.34906585 -0.34906585 -0.34906585 -0.34906585 -0.34906585 0.17453293 0.43633231 2.0943951 0 0 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,552 @@
+<mujoco model="Flying Snake | twin trunks, 3 twin-rotor stations">
+  <compiler angle="radian" />
+  <option timestep=".002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1400" offheight="900" />
+    <headlight ambient=".5 .5 .5" />
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".12 .17 .22" rgb2=".2 .26 .32" width="512" height="512" />
+    <material name="floor" texture="grid" texrepeat="10 10" />
+  </asset>
+  <default>
+    <geom density="1000" contype="2" conaffinity="1" friction=".7 .01 .001" />
+  </default>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 1 -2" />
+    <geom name="ground" type="plane" size="5 5 .1" material="floor" contype="1" conaffinity="2" />
+    <body name="frame" pos="0 0 1">
+      <freejoint name="base_free" />
+      <site name="imu" pos="0 0 0" size=".003" />
+      <site name="flow_range" pos="0 0 -.085" size=".003" />
+      <geom name="battery" type="box" pos="0 0 -.04" size=".075 .04 .03" mass=".32" rgba=".12 .16 .21 1" />
+      <geom name="central_electronics" type="box" pos="0 0 .025" size=".06 .04 .012" mass=".10" rgba=".15 .6 .4 1" />
+      <geom name="flow_module" type="box" pos="0 0 -.08" size=".015 .015 .004" mass=".008" rgba=".1 .1 .1 1" />
+      <body name="front_spool_0_body" pos="-0.035 0.035 .075">
+        <joint name="front_spool_0" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="front_spool_1_body" pos="0.0 0.035 .075">
+        <joint name="front_spool_1" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="front_spool_2_body" pos="0.035 0.035 .075">
+        <joint name="front_spool_2" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="rear_spool_0_body" pos="-0.035 -0.035 .075">
+        <joint name="rear_spool_0" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="rear_spool_1_body" pos="0.0 -0.035 .075">
+        <joint name="rear_spool_1" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="rear_spool_2_body" pos="0.035 -0.035 .075">
+        <joint name="rear_spool_2" axis="0 0 1" limited="false" damping=".003" armature=".0001" />
+        <geom type="cylinder" size=".014 .018" mass=".04" rgba=".7 .5 .2 1" />
+      </body>
+      <body name="center" pos="0 0 0" quat="1 0 0 0">
+        <site name="center_imu" size=".003" />
+        <geom type="box" size=".016 .18 .012" mass=".035" rgba=".4 .48 .55 1" />
+        <geom type="box" size=".035 .04 .016" mass=".015" rgba=".18 .22 .28 1" />
+        <geom type="capsule" fromto="0 0.18 0 0 0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+        <body name="center_0" pos="0 0.18 .075">
+          <joint name="center_0_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+          <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".15 .65 .85 1" />
+          <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+          <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".15 .65 .85 .3" contype="0" conaffinity="0" />
+          <site name="center_0_thrust" size=".004" />
+        </body>
+        <geom type="capsule" fromto="0 -0.18 0 0 -0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+        <body name="center_1" pos="0 -0.18 .075">
+          <joint name="center_1_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+          <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".95 .45 .15 1" />
+          <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+          <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".95 .45 .15 .3" contype="0" conaffinity="0" />
+          <site name="center_1_thrust" size=".004" />
+        </body>
+      </body>
+      <body name="front_base" pos="0.07 0 0" quat=".7071067812 0 -0.7071067812 0">
+        <geom type="cylinder" size=".06 .005" mass=".025" rgba=".25 .3 .35 1" />
+        <site name="front_plus_0" pos="0 0.012 0" size=".0015" />
+        <site name="front_minus_0" pos="0 -0.012 0" size=".0015" />
+        <body name="front_diskbody_1" pos="0 0 0">
+          <joint name="front_bend_1" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+          <geom name="front_rod_1" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+          <geom name="front_disk_1" type="cylinder" pos="0 0 -0.04125" size="0.03 .005" rgba=".25 .72 .65 1" />
+          <site name="front_plus_1" pos="0 0.012 -0.04125" size=".0015" />
+          <site name="front_minus_1" pos="0 -0.012 -0.04125" size=".0015" />
+          <body name="front_diskbody_2" pos="0 0 -0.04125">
+            <joint name="front_bend_2" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+            <geom name="front_rod_2" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+            <geom name="front_disk_2" type="cylinder" pos="0 0 -0.04125" size="0.029 .005" rgba=".25 .72 .65 1" />
+            <site name="front_plus_2" pos="0 0.012 -0.04125" size=".0015" />
+            <site name="front_minus_2" pos="0 -0.012 -0.04125" size=".0015" />
+            <body name="front_diskbody_3" pos="0 0 -0.04125">
+              <joint name="front_bend_3" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+              <geom name="front_rod_3" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+              <geom name="front_disk_3" type="cylinder" pos="0 0 -0.04125" size="0.028 .005" rgba=".25 .72 .65 1" />
+              <site name="front_plus_3" pos="0 0.012 -0.04125" size=".0015" />
+              <site name="front_minus_3" pos="0 -0.012 -0.04125" size=".0015" />
+              <body name="front_diskbody_4" pos="0 0 -0.04125">
+                <joint name="front_bend_4" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                <geom name="front_rod_4" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+                <geom name="front_disk_4" type="cylinder" pos="0 0 -0.04125" size="0.027 .005" rgba=".25 .72 .65 1" />
+                <site name="front_plus_4" pos="0 0.012 -0.04125" size=".0015" />
+                <site name="front_minus_4" pos="0 -0.012 -0.04125" size=".0015" />
+                <body name="front_diskbody_5" pos="0 0 -0.04125">
+                  <joint name="front_bend_5" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                  <geom name="front_rod_5" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                  <geom name="front_disk_5" type="cylinder" pos="0 0 -0.0375" size="0.026 .005" rgba=".25 .57 .73 1" />
+                  <site name="front_plus_5" pos="0 0.012 -0.0375" size=".0015" />
+                  <site name="front_minus_5" pos="0 -0.012 -0.0375" size=".0015" />
+                  <body name="front_diskbody_6" pos="0 0 -0.0375">
+                    <joint name="front_bend_6" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                    <geom name="front_rod_6" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                    <geom name="front_disk_6" type="cylinder" pos="0 0 -0.0375" size="0.025 .005" rgba=".25 .57 .73 1" />
+                    <site name="front_plus_6" pos="0 0.012 -0.0375" size=".0015" />
+                    <site name="front_minus_6" pos="0 -0.012 -0.0375" size=".0015" />
+                    <body name="front_diskbody_7" pos="0 0 -0.0375">
+                      <joint name="front_bend_7" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                      <geom name="front_rod_7" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                      <geom name="front_disk_7" type="cylinder" pos="0 0 -0.0375" size="0.024 .005" rgba=".25 .57 .73 1" />
+                      <site name="front_plus_7" pos="0 0.012 -0.0375" size=".0015" />
+                      <site name="front_minus_7" pos="0 -0.012 -0.0375" size=".0015" />
+                      <body name="front_diskbody_8" pos="0 0 -0.0375">
+                        <joint name="front_bend_8" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                        <geom name="front_rod_8" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                        <geom name="front_disk_8" type="cylinder" pos="0 0 -0.0375" size="0.023 .005" rgba=".25 .57 .73 1" />
+                        <site name="front_plus_8" pos="0 0.012 -0.0375" size=".0015" />
+                        <site name="front_minus_8" pos="0 -0.012 -0.0375" size=".0015" />
+                        <body name="front_diskbody_9" pos="0 0 -0.0375">
+                          <joint name="front_bend_9" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                          <geom name="front_rod_9" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                          <geom name="front_disk_9" type="cylinder" pos="0 0 -0.0375" size="0.022 .005" rgba=".25 .57 .73 1" />
+                          <site name="front_plus_9" pos="0 0.012 -0.0375" size=".0015" />
+                          <site name="front_minus_9" pos="0 -0.012 -0.0375" size=".0015" />
+                          <body name="front_diskbody_10" pos="0 0 -0.0375">
+                            <joint name="front_bend_10" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                            <geom name="front_rod_10" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                            <geom name="front_disk_10" type="cylinder" pos="0 0 -0.0375" size="0.021 .005" rgba=".25 .57 .73 1" />
+                            <site name="front_plus_10" pos="0 0.012 -0.0375" size=".0015" />
+                            <site name="front_minus_10" pos="0 -0.012 -0.0375" size=".0015" />
+                            <body name="front_diskbody_11" pos="0 0 -0.0375">
+                              <joint name="front_bend_11" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                              <geom name="front_rod_11" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                              <geom name="front_disk_11" type="cylinder" pos="0 0 -0.0416667" size="0.02 .005" rgba=".4 .45 .72 1" />
+                              <site name="front_plus_11" pos="0 0.012 -0.0416667" size=".0015" />
+                              <site name="front_minus_11" pos="0 -0.012 -0.0416667" size=".0015" />
+                              <body name="front_diskbody_12" pos="0 0 -0.0416667">
+                                <joint name="front_bend_12" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                <geom name="front_rod_12" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                <geom name="front_disk_12" type="cylinder" pos="0 0 -0.0416667" size="0.019 .005" rgba=".4 .45 .72 1" />
+                                <site name="front_plus_12" pos="0 0.012 -0.0416667" size=".0015" />
+                                <site name="front_minus_12" pos="0 -0.012 -0.0416667" size=".0015" />
+                                <body name="front_diskbody_13" pos="0 0 -0.0416667">
+                                  <joint name="front_bend_13" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                  <geom name="front_rod_13" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                  <geom name="front_disk_13" type="cylinder" pos="0 0 -0.0416667" size="0.018 .005" rgba=".4 .45 .72 1" />
+                                  <site name="front_plus_13" pos="0 0.012 -0.0416667" size=".0015" />
+                                  <site name="front_minus_13" pos="0 -0.012 -0.0416667" size=".0015" />
+                                  <body name="front_diskbody_14" pos="0 0 -0.0416667">
+                                    <joint name="front_bend_14" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                    <geom name="front_rod_14" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                    <geom name="front_disk_14" type="cylinder" pos="0 0 -0.0416667" size="0.017 .005" rgba=".4 .45 .72 1" />
+                                    <site name="front_plus_14" pos="0 0.012 -0.0416667" size=".0015" />
+                                    <site name="front_minus_14" pos="0 -0.012 -0.0416667" size=".0015" />
+                                    <body name="front_diskbody_15" pos="0 0 -0.0416667">
+                                      <joint name="front_bend_15" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                      <geom name="front_rod_15" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                      <geom name="front_disk_15" type="cylinder" pos="0 0 -0.0416667" size="0.016 .005" rgba=".4 .45 .72 1" />
+                                      <site name="front_plus_15" pos="0 0.012 -0.0416667" size=".0015" />
+                                      <site name="front_minus_15" pos="0 -0.012 -0.0416667" size=".0015" />
+                                      <body name="front_diskbody_16" pos="0 0 -0.0416667">
+                                        <joint name="front_bend_16" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                        <geom name="front_rod_16" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                        <geom name="front_disk_16" type="cylinder" pos="0 0 -0.0416667" size="0.015 .005" rgba=".4 .45 .72 1" />
+                                        <site name="front_plus_16" pos="0 0.012 -0.0416667" size=".0015" />
+                                        <site name="front_minus_16" pos="0 -0.012 -0.0416667" size=".0015" />
+                                        <body name="front_tip" pos="0 0 -0.0416667" quat=".7071067812 0 0.7071067812 0">
+                                          <site name="front_tip_imu" size=".003" />
+                                          <geom type="box" size=".016 .18 .012" mass=".035" rgba=".4 .48 .55 1" />
+                                          <geom type="box" size=".035 .04 .016" mass=".015" rgba=".18 .22 .28 1" />
+                                          <geom type="capsule" fromto="0 0.18 0 0 0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+                                          <body name="front_tip_0" pos="0 0.18 .075">
+                                            <joint name="front_tip_0_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+                                            <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".15 .65 .85 1" />
+                                            <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+                                            <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".15 .65 .85 .3" contype="0" conaffinity="0" />
+                                            <site name="front_tip_0_thrust" size=".004" />
+                                          </body>
+                                          <geom type="capsule" fromto="0 -0.18 0 0 -0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+                                          <body name="front_tip_1" pos="0 -0.18 .075">
+                                            <joint name="front_tip_1_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+                                            <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".95 .45 .15 1" />
+                                            <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+                                            <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".95 .45 .15 .3" contype="0" conaffinity="0" />
+                                            <site name="front_tip_1_thrust" size=".004" />
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="rear_base" pos="-0.07 0 0" quat=".7071067812 0 0.7071067812 0">
+        <geom type="cylinder" size=".06 .005" mass=".025" rgba=".25 .3 .35 1" />
+        <site name="rear_plus_0" pos="0 0.012 0" size=".0015" />
+        <site name="rear_minus_0" pos="0 -0.012 0" size=".0015" />
+        <body name="rear_diskbody_1" pos="0 0 0">
+          <joint name="rear_bend_1" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+          <geom name="rear_rod_1" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+          <geom name="rear_disk_1" type="cylinder" pos="0 0 -0.04125" size="0.03 .005" rgba=".25 .72 .65 1" />
+          <site name="rear_plus_1" pos="0 0.012 -0.04125" size=".0015" />
+          <site name="rear_minus_1" pos="0 -0.012 -0.04125" size=".0015" />
+          <body name="rear_diskbody_2" pos="0 0 -0.04125">
+            <joint name="rear_bend_2" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+            <geom name="rear_rod_2" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+            <geom name="rear_disk_2" type="cylinder" pos="0 0 -0.04125" size="0.029 .005" rgba=".25 .72 .65 1" />
+            <site name="rear_plus_2" pos="0 0.012 -0.04125" size=".0015" />
+            <site name="rear_minus_2" pos="0 -0.012 -0.04125" size=".0015" />
+            <body name="rear_diskbody_3" pos="0 0 -0.04125">
+              <joint name="rear_bend_3" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+              <geom name="rear_rod_3" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+              <geom name="rear_disk_3" type="cylinder" pos="0 0 -0.04125" size="0.028 .005" rgba=".25 .72 .65 1" />
+              <site name="rear_plus_3" pos="0 0.012 -0.04125" size=".0015" />
+              <site name="rear_minus_3" pos="0 -0.012 -0.04125" size=".0015" />
+              <body name="rear_diskbody_4" pos="0 0 -0.04125">
+                <joint name="rear_bend_4" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                <geom name="rear_rod_4" type="cylinder" fromto="0 0 0 0 0 -0.04125" size=".001" rgba=".55 .3 .8 1" />
+                <geom name="rear_disk_4" type="cylinder" pos="0 0 -0.04125" size="0.027 .005" rgba=".25 .72 .65 1" />
+                <site name="rear_plus_4" pos="0 0.012 -0.04125" size=".0015" />
+                <site name="rear_minus_4" pos="0 -0.012 -0.04125" size=".0015" />
+                <body name="rear_diskbody_5" pos="0 0 -0.04125">
+                  <joint name="rear_bend_5" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                  <geom name="rear_rod_5" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                  <geom name="rear_disk_5" type="cylinder" pos="0 0 -0.0375" size="0.026 .005" rgba=".25 .57 .73 1" />
+                  <site name="rear_plus_5" pos="0 0.012 -0.0375" size=".0015" />
+                  <site name="rear_minus_5" pos="0 -0.012 -0.0375" size=".0015" />
+                  <body name="rear_diskbody_6" pos="0 0 -0.0375">
+                    <joint name="rear_bend_6" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                    <geom name="rear_rod_6" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                    <geom name="rear_disk_6" type="cylinder" pos="0 0 -0.0375" size="0.025 .005" rgba=".25 .57 .73 1" />
+                    <site name="rear_plus_6" pos="0 0.012 -0.0375" size=".0015" />
+                    <site name="rear_minus_6" pos="0 -0.012 -0.0375" size=".0015" />
+                    <body name="rear_diskbody_7" pos="0 0 -0.0375">
+                      <joint name="rear_bend_7" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                      <geom name="rear_rod_7" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                      <geom name="rear_disk_7" type="cylinder" pos="0 0 -0.0375" size="0.024 .005" rgba=".25 .57 .73 1" />
+                      <site name="rear_plus_7" pos="0 0.012 -0.0375" size=".0015" />
+                      <site name="rear_minus_7" pos="0 -0.012 -0.0375" size=".0015" />
+                      <body name="rear_diskbody_8" pos="0 0 -0.0375">
+                        <joint name="rear_bend_8" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                        <geom name="rear_rod_8" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                        <geom name="rear_disk_8" type="cylinder" pos="0 0 -0.0375" size="0.023 .005" rgba=".25 .57 .73 1" />
+                        <site name="rear_plus_8" pos="0 0.012 -0.0375" size=".0015" />
+                        <site name="rear_minus_8" pos="0 -0.012 -0.0375" size=".0015" />
+                        <body name="rear_diskbody_9" pos="0 0 -0.0375">
+                          <joint name="rear_bend_9" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                          <geom name="rear_rod_9" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                          <geom name="rear_disk_9" type="cylinder" pos="0 0 -0.0375" size="0.022 .005" rgba=".25 .57 .73 1" />
+                          <site name="rear_plus_9" pos="0 0.012 -0.0375" size=".0015" />
+                          <site name="rear_minus_9" pos="0 -0.012 -0.0375" size=".0015" />
+                          <body name="rear_diskbody_10" pos="0 0 -0.0375">
+                            <joint name="rear_bend_10" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                            <geom name="rear_rod_10" type="cylinder" fromto="0 0 0 0 0 -0.0375" size=".001" rgba=".55 .3 .8 1" />
+                            <geom name="rear_disk_10" type="cylinder" pos="0 0 -0.0375" size="0.021 .005" rgba=".25 .57 .73 1" />
+                            <site name="rear_plus_10" pos="0 0.012 -0.0375" size=".0015" />
+                            <site name="rear_minus_10" pos="0 -0.012 -0.0375" size=".0015" />
+                            <body name="rear_diskbody_11" pos="0 0 -0.0375">
+                              <joint name="rear_bend_11" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                              <geom name="rear_rod_11" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                              <geom name="rear_disk_11" type="cylinder" pos="0 0 -0.0416667" size="0.02 .005" rgba=".4 .45 .72 1" />
+                              <site name="rear_plus_11" pos="0 0.012 -0.0416667" size=".0015" />
+                              <site name="rear_minus_11" pos="0 -0.012 -0.0416667" size=".0015" />
+                              <body name="rear_diskbody_12" pos="0 0 -0.0416667">
+                                <joint name="rear_bend_12" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                <geom name="rear_rod_12" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                <geom name="rear_disk_12" type="cylinder" pos="0 0 -0.0416667" size="0.019 .005" rgba=".4 .45 .72 1" />
+                                <site name="rear_plus_12" pos="0 0.012 -0.0416667" size=".0015" />
+                                <site name="rear_minus_12" pos="0 -0.012 -0.0416667" size=".0015" />
+                                <body name="rear_diskbody_13" pos="0 0 -0.0416667">
+                                  <joint name="rear_bend_13" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                  <geom name="rear_rod_13" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                  <geom name="rear_disk_13" type="cylinder" pos="0 0 -0.0416667" size="0.018 .005" rgba=".4 .45 .72 1" />
+                                  <site name="rear_plus_13" pos="0 0.012 -0.0416667" size=".0015" />
+                                  <site name="rear_minus_13" pos="0 -0.012 -0.0416667" size=".0015" />
+                                  <body name="rear_diskbody_14" pos="0 0 -0.0416667">
+                                    <joint name="rear_bend_14" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                    <geom name="rear_rod_14" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                    <geom name="rear_disk_14" type="cylinder" pos="0 0 -0.0416667" size="0.017 .005" rgba=".4 .45 .72 1" />
+                                    <site name="rear_plus_14" pos="0 0.012 -0.0416667" size=".0015" />
+                                    <site name="rear_minus_14" pos="0 -0.012 -0.0416667" size=".0015" />
+                                    <body name="rear_diskbody_15" pos="0 0 -0.0416667">
+                                      <joint name="rear_bend_15" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                      <geom name="rear_rod_15" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                      <geom name="rear_disk_15" type="cylinder" pos="0 0 -0.0416667" size="0.016 .005" rgba=".4 .45 .72 1" />
+                                      <site name="rear_plus_15" pos="0 0.012 -0.0416667" size=".0015" />
+                                      <site name="rear_minus_15" pos="0 -0.012 -0.0416667" size=".0015" />
+                                      <body name="rear_diskbody_16" pos="0 0 -0.0416667">
+                                        <joint name="rear_bend_16" axis="1 0 0" range="-.16 .16" stiffness="0.6" damping=".08" armature=".00002" />
+                                        <geom name="rear_rod_16" type="cylinder" fromto="0 0 0 0 0 -0.0416667" size=".001" rgba=".55 .3 .8 1" />
+                                        <geom name="rear_disk_16" type="cylinder" pos="0 0 -0.0416667" size="0.015 .005" rgba=".4 .45 .72 1" />
+                                        <site name="rear_plus_16" pos="0 0.012 -0.0416667" size=".0015" />
+                                        <site name="rear_minus_16" pos="0 -0.012 -0.0416667" size=".0015" />
+                                        <body name="rear_tip" pos="0 0 -0.0416667" quat=".7071067812 0 -0.7071067812 0">
+                                          <site name="rear_tip_imu" size=".003" />
+                                          <geom type="box" size=".016 .18 .012" mass=".035" rgba=".4 .48 .55 1" />
+                                          <geom type="box" size=".035 .04 .016" mass=".015" rgba=".18 .22 .28 1" />
+                                          <geom type="capsule" fromto="0 0.18 0 0 0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+                                          <body name="rear_tip_0" pos="0 0.18 .075">
+                                            <joint name="rear_tip_0_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+                                            <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".15 .65 .85 1" />
+                                            <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+                                            <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".15 .65 .85 .3" contype="0" conaffinity="0" />
+                                            <site name="rear_tip_0_thrust" size=".004" />
+                                          </body>
+                                          <geom type="capsule" fromto="0 -0.18 0 0 -0.18 .075" size=".007" mass=".012" rgba=".6 .65 .7 1" />
+                                          <body name="rear_tip_1" pos="0 -0.18 .075">
+                                            <joint name="rear_tip_1_tilt" axis="0 1 0" range="-.61 .61" damping=".002" armature=".00002" />
+                                            <geom type="cylinder" size=".01415 .016" mass=".0375" rgba=".95 .45 .15 1" />
+                                            <geom type="box" pos="0 0 -.021" size=".022 .026 .005" mass=".022" rgba=".2 .25 .3 1" />
+                                            <geom type="cylinder" pos="0 0 .025" size=".06223 .0008" mass=".004" rgba=".95 .45 .15 .3" contype="0" conaffinity="0" />
+                                            <site name="rear_tip_1_thrust" size=".004" />
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="front_spool_0_motor" joint="front_spool_0" />
+    <motor name="front_spool_1_motor" joint="front_spool_1" />
+    <motor name="front_spool_2_motor" joint="front_spool_2" />
+    <motor name="rear_spool_0_motor" joint="rear_spool_0" />
+    <motor name="rear_spool_1_motor" joint="rear_spool_1" />
+    <motor name="rear_spool_2_motor" joint="rear_spool_2" />
+    <motor name="center_0_force" site="center_0_thrust" gear="0 0 1 0 0 0" />
+    <motor name="center_0_reaction" site="center_0_thrust" gear="0 0 0 0 0 1" />
+    <position name="center_0_servo" joint="center_0_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+    <motor name="center_1_force" site="center_1_thrust" gear="0 0 1 0 0 0" />
+    <motor name="center_1_reaction" site="center_1_thrust" gear="0 0 0 0 0 -1" />
+    <position name="center_1_servo" joint="center_1_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+    <motor name="front_cable_0_plus_pull" tendon="front_cable_0_plus" ctrlrange="-80 0" />
+    <motor name="front_cable_0_minus_pull" tendon="front_cable_0_minus" ctrlrange="-80 0" />
+    <motor name="front_cable_1_plus_pull" tendon="front_cable_1_plus" ctrlrange="-80 0" />
+    <motor name="front_cable_1_minus_pull" tendon="front_cable_1_minus" ctrlrange="-80 0" />
+    <motor name="front_cable_2_plus_pull" tendon="front_cable_2_plus" ctrlrange="-80 0" />
+    <motor name="front_cable_2_minus_pull" tendon="front_cable_2_minus" ctrlrange="-80 0" />
+    <motor name="front_tip_0_force" site="front_tip_0_thrust" gear="0 0 1 0 0 0" />
+    <motor name="front_tip_0_reaction" site="front_tip_0_thrust" gear="0 0 0 0 0 1" />
+    <position name="front_tip_0_servo" joint="front_tip_0_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+    <motor name="front_tip_1_force" site="front_tip_1_thrust" gear="0 0 1 0 0 0" />
+    <motor name="front_tip_1_reaction" site="front_tip_1_thrust" gear="0 0 0 0 0 -1" />
+    <position name="front_tip_1_servo" joint="front_tip_1_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+    <motor name="rear_cable_0_plus_pull" tendon="rear_cable_0_plus" ctrlrange="-80 0" />
+    <motor name="rear_cable_0_minus_pull" tendon="rear_cable_0_minus" ctrlrange="-80 0" />
+    <motor name="rear_cable_1_plus_pull" tendon="rear_cable_1_plus" ctrlrange="-80 0" />
+    <motor name="rear_cable_1_minus_pull" tendon="rear_cable_1_minus" ctrlrange="-80 0" />
+    <motor name="rear_cable_2_plus_pull" tendon="rear_cable_2_plus" ctrlrange="-80 0" />
+    <motor name="rear_cable_2_minus_pull" tendon="rear_cable_2_minus" ctrlrange="-80 0" />
+    <motor name="rear_tip_0_force" site="rear_tip_0_thrust" gear="0 0 1 0 0 0" />
+    <motor name="rear_tip_0_reaction" site="rear_tip_0_thrust" gear="0 0 0 0 0 1" />
+    <position name="rear_tip_0_servo" joint="rear_tip_0_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+    <motor name="rear_tip_1_force" site="rear_tip_1_thrust" gear="0 0 1 0 0 0" />
+    <motor name="rear_tip_1_reaction" site="rear_tip_1_thrust" gear="0 0 0 0 0 -1" />
+    <position name="rear_tip_1_servo" joint="rear_tip_1_tilt" kp="1.5" kv=".025" ctrlrange="-.61 .61" forcerange="-.35 .35" />
+  </actuator>
+  <tendon>
+    <spatial name="front_cable_0_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="front_plus_0" />
+      <site site="front_plus_1" />
+      <site site="front_plus_2" />
+      <site site="front_plus_3" />
+      <site site="front_plus_4" />
+    </spatial>
+    <spatial name="front_cable_0_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="front_minus_0" />
+      <site site="front_minus_1" />
+      <site site="front_minus_2" />
+      <site site="front_minus_3" />
+      <site site="front_minus_4" />
+    </spatial>
+    <spatial name="front_cable_1_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="front_plus_0" />
+      <site site="front_plus_1" />
+      <site site="front_plus_2" />
+      <site site="front_plus_3" />
+      <site site="front_plus_4" />
+      <site site="front_plus_5" />
+      <site site="front_plus_6" />
+      <site site="front_plus_7" />
+      <site site="front_plus_8" />
+      <site site="front_plus_9" />
+      <site site="front_plus_10" />
+    </spatial>
+    <spatial name="front_cable_1_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="front_minus_0" />
+      <site site="front_minus_1" />
+      <site site="front_minus_2" />
+      <site site="front_minus_3" />
+      <site site="front_minus_4" />
+      <site site="front_minus_5" />
+      <site site="front_minus_6" />
+      <site site="front_minus_7" />
+      <site site="front_minus_8" />
+      <site site="front_minus_9" />
+      <site site="front_minus_10" />
+    </spatial>
+    <spatial name="front_cable_2_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="front_plus_0" />
+      <site site="front_plus_1" />
+      <site site="front_plus_2" />
+      <site site="front_plus_3" />
+      <site site="front_plus_4" />
+      <site site="front_plus_5" />
+      <site site="front_plus_6" />
+      <site site="front_plus_7" />
+      <site site="front_plus_8" />
+      <site site="front_plus_9" />
+      <site site="front_plus_10" />
+      <site site="front_plus_11" />
+      <site site="front_plus_12" />
+      <site site="front_plus_13" />
+      <site site="front_plus_14" />
+      <site site="front_plus_15" />
+      <site site="front_plus_16" />
+    </spatial>
+    <spatial name="front_cable_2_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="front_minus_0" />
+      <site site="front_minus_1" />
+      <site site="front_minus_2" />
+      <site site="front_minus_3" />
+      <site site="front_minus_4" />
+      <site site="front_minus_5" />
+      <site site="front_minus_6" />
+      <site site="front_minus_7" />
+      <site site="front_minus_8" />
+      <site site="front_minus_9" />
+      <site site="front_minus_10" />
+      <site site="front_minus_11" />
+      <site site="front_minus_12" />
+      <site site="front_minus_13" />
+      <site site="front_minus_14" />
+      <site site="front_minus_15" />
+      <site site="front_minus_16" />
+    </spatial>
+    <spatial name="rear_cable_0_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="rear_plus_0" />
+      <site site="rear_plus_1" />
+      <site site="rear_plus_2" />
+      <site site="rear_plus_3" />
+      <site site="rear_plus_4" />
+    </spatial>
+    <spatial name="rear_cable_0_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="rear_minus_0" />
+      <site site="rear_minus_1" />
+      <site site="rear_minus_2" />
+      <site site="rear_minus_3" />
+      <site site="rear_minus_4" />
+    </spatial>
+    <spatial name="rear_cable_1_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="rear_plus_0" />
+      <site site="rear_plus_1" />
+      <site site="rear_plus_2" />
+      <site site="rear_plus_3" />
+      <site site="rear_plus_4" />
+      <site site="rear_plus_5" />
+      <site site="rear_plus_6" />
+      <site site="rear_plus_7" />
+      <site site="rear_plus_8" />
+      <site site="rear_plus_9" />
+      <site site="rear_plus_10" />
+    </spatial>
+    <spatial name="rear_cable_1_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="rear_minus_0" />
+      <site site="rear_minus_1" />
+      <site site="rear_minus_2" />
+      <site site="rear_minus_3" />
+      <site site="rear_minus_4" />
+      <site site="rear_minus_5" />
+      <site site="rear_minus_6" />
+      <site site="rear_minus_7" />
+      <site site="rear_minus_8" />
+      <site site="rear_minus_9" />
+      <site site="rear_minus_10" />
+    </spatial>
+    <spatial name="rear_cable_2_plus" width=".0006" rgba=".95 .65 .15 1">
+      <site site="rear_plus_0" />
+      <site site="rear_plus_1" />
+      <site site="rear_plus_2" />
+      <site site="rear_plus_3" />
+      <site site="rear_plus_4" />
+      <site site="rear_plus_5" />
+      <site site="rear_plus_6" />
+      <site site="rear_plus_7" />
+      <site site="rear_plus_8" />
+      <site site="rear_plus_9" />
+      <site site="rear_plus_10" />
+      <site site="rear_plus_11" />
+      <site site="rear_plus_12" />
+      <site site="rear_plus_13" />
+      <site site="rear_plus_14" />
+      <site site="rear_plus_15" />
+      <site site="rear_plus_16" />
+    </spatial>
+    <spatial name="rear_cable_2_minus" width=".0006" rgba=".9 .25 .25 1">
+      <site site="rear_minus_0" />
+      <site site="rear_minus_1" />
+      <site site="rear_minus_2" />
+      <site site="rear_minus_3" />
+      <site site="rear_minus_4" />
+      <site site="rear_minus_5" />
+      <site site="rear_minus_6" />
+      <site site="rear_minus_7" />
+      <site site="rear_minus_8" />
+      <site site="rear_minus_9" />
+      <site site="rear_minus_10" />
+      <site site="rear_minus_11" />
+      <site site="rear_minus_12" />
+      <site site="rear_minus_13" />
+      <site site="rear_minus_14" />
+      <site site="rear_minus_15" />
+      <site site="rear_minus_16" />
+    </spatial>
+  </tendon>
+  <sensor>
+    <gyro name="gyro" site="imu" />
+    <accelerometer name="accelerometer" site="imu" />
+    <gyro name="front_tip_gyro" site="front_tip_imu" />
+    <accelerometer name="front_tip_accel" site="front_tip_imu" />
+    <gyro name="rear_tip_gyro" site="rear_tip_imu" />
+    <accelerometer name="rear_tip_accel" site="rear_tip_imu" />
+  </sensor>
+</mujoco>

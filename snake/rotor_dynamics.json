@@ -1,0 +1,9 @@
+{
+  "spin_inertia_kg_m2": 6.891430533333334e-06,
+  "transverse_inertia_kg_m2": 6.344715266666668e-06,
+  "spinning_mass_kg": 0.016,
+  "spinning_com_z_m": 0.00625,
+  "motor_torque_limit_Nm": 0.25,
+  "speed_time_constant_s": 0.04,
+  "assumption": "4 g propeller with radially uniform blade mass; 12 g motor bell approximated as a 12 mm radius ring. Design estimate, not measured."
+}

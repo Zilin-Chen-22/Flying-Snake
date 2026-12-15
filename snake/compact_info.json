@@ -1,0 +1,121 @@
+{
+  "model_path": "/Users/Zhuanz/personal/PhD/flying snake\u4eff\u771f/snake/compact.xml",
+  "design": "compact",
+  "rotors": [
+    "rotor_a",
+    "rotor_b"
+  ],
+  "shape_joints": [
+    "left_bend_1_x",
+    "left_bend_1_y",
+    "left_bend_2_x",
+    "left_bend_2_y",
+    "left_bend_3_x",
+    "left_bend_3_y",
+    "left_bend_4_x",
+    "left_bend_4_y",
+    "left_bend_5_x",
+    "left_bend_5_y",
+    "left_bend_6_x",
+    "left_bend_6_y",
+    "middle_bend_1_x",
+    "middle_bend_1_y",
+    "middle_bend_2_x",
+    "middle_bend_2_y",
+    "middle_bend_3_x",
+    "middle_bend_3_y",
+    "middle_bend_4_x",
+    "middle_bend_4_y",
+    "middle_bend_5_x",
+    "middle_bend_5_y",
+    "middle_bend_6_x",
+    "middle_bend_6_y",
+    "right_bend_1_x",
+    "right_bend_1_y",
+    "right_bend_2_x",
+    "right_bend_2_y",
+    "right_bend_3_x",
+    "right_bend_3_y",
+    "right_bend_4_x",
+    "right_bend_4_y",
+    "right_bend_5_x",
+    "right_bend_5_y",
+    "right_bend_6_x",
+    "right_bend_6_y"
+  ],
+  "spools": [
+    "left_spool_0_x",
+    "left_spool_0_y",
+    "left_spool_1_x",
+    "left_spool_1_y",
+    "middle_spool_0_x",
+    "middle_spool_0_y",
+    "middle_spool_1_x",
+    "middle_spool_1_y",
+    "right_spool_0_x",
+    "right_spool_0_y",
+    "right_spool_1_x",
+    "right_spool_1_y"
+  ],
+  "cables": [
+    "left_cable_0_x_plus",
+    "left_cable_0_x_minus",
+    "left_cable_0_y_plus",
+    "left_cable_0_y_minus",
+    "left_cable_1_x_plus",
+    "left_cable_1_x_minus",
+    "left_cable_1_y_plus",
+    "left_cable_1_y_minus",
+    "middle_cable_0_x_plus",
+    "middle_cable_0_x_minus",
+    "middle_cable_0_y_plus",
+    "middle_cable_0_y_minus",
+    "middle_cable_1_x_plus",
+    "middle_cable_1_x_minus",
+    "middle_cable_1_y_plus",
+    "middle_cable_1_y_minus",
+    "right_cable_0_x_plus",
+    "right_cable_0_x_minus",
+    "right_cable_0_y_plus",
+    "right_cable_0_y_minus",
+    "right_cable_1_x_plus",
+    "right_cable_1_x_minus",
+    "right_cable_1_y_plus",
+    "right_cable_1_y_minus"
+  ],
+  "motor_torque_limit": 0.55,
+  "tendon_preload_N": 32.0,
+  "segment_length_m": 0.21333333333333335,
+  "rotor_dynamics": {
+    "spin_inertia_kg_m2": 6.891430533333334e-06,
+    "transverse_inertia_kg_m2": 6.344715266666668e-06,
+    "spinning_mass_kg": 0.016,
+    "spinning_com_z_m": 0.00625,
+    "motor_torque_limit_Nm": 0.25,
+    "speed_time_constant_s": 0.04,
+    "assumption": "4 g propeller with radially uniform blade mass; 12 g motor bell approximated as a 12 mm radius ring. Design estimate, not measured."
+  },
+  "prop_center_offset_m": 0.0,
+  "rotor_lateral_offset_m": 0.0,
+  "station_half_length_m": 0.084,
+  "layout": "inline",
+  "ring_sections_rad": [
+    [
+      0.90083646,
+      0.85150194
+    ],
+    [
+      1.20990713,
+      1.29271534
+    ],
+    [
+      1.08311293,
+      0.94511217
+    ]
+  ],
+  "flow_sensor_offset_m": [
+    0,
+    0,
+    -0.205
+  ]
+}

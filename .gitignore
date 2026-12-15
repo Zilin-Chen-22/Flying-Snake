@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.history/
+/results/
+/snake/results*/
+/snake/reference/sawada2026/
+/reference/*.jpg
+*.command

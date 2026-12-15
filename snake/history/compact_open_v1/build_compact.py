@@ -1,0 +1,82 @@
+"""Three 213 mm cable-driven trunks separated by two biaxial single rotors."""
+import xml.etree.ElementTree as E
+import json
+from build_snake import ROOT,atomic_write
+
+def build():
+    m=E.Element('mujoco',model='Compact snake: three trunks, two vector rotors')
+    def el(p,t,**a):return E.SubElement(p,t,{k:str(v) for k,v in a.items()})
+    el(m,'compiler',angle='radian');el(m,'option',timestep='.002',integrator='implicitfast')
+    vis=el(m,'visual');el(vis,'global',offwidth=1200,offheight=800);el(vis,'headlight',ambient='.5 .5 .5')
+    default=el(m,'default');el(default,'geom',contype=2,conaffinity=1)
+    w=el(m,'worldbody');el(w,'light',pos='0 -2 4');el(w,'geom',name='ground',type='plane',size='5 5 .1',rgba='.18 .23 .29 1',contype=1,conaffinity=2)
+    root=el(w,'body',name='frame',pos='0 0 1');el(root,'freejoint')
+    el(root,'geom',type='box',pos='0 0 -.055',size='.045 .028 .022',mass='.12',rgba='.15 .2 .25 1')
+    el(root,'geom',type='box',pos='0 0 -.02',size='.04 .025 .008',mass='.035')
+    el(root,'site',name='imu',size='.003');el(root,'site',name='flow_range',pos='0 0 -.085',size='.003')
+    act=el(m,'actuator');tend=el(m,'tendon');sens=el(m,'sensor')
+    rotors=[];shapes=[];spools=[];cables=[]
+    def sensor(parent,name):
+        if name!='imu':el(parent,'site',name=name,size='.003')
+        el(sens,'gyro',name='gyro' if name=='imu' else name+'_gyro',site=name)
+        el(sens,'accelerometer',name=name+'_accel',site=name)
+    sensor(root,'imu')
+    def rotor(parent,n,sign):
+        rotors.append(n)
+        el(parent,'geom',type='capsule',fromto='0 0 0 0 0 .12',size='.007',mass='.012')
+        a=el(parent,'body',name=n+'_gimbal',pos='0 0 .12')
+        el(a,'joint',name=n+'_roll',axis='1 0 0',range='-.75 .75',damping='.006',armature='.00003')
+        el(a,'geom',type='box',size='.023 .025 .006',mass='.025',rgba='.4 .45 .5 1')
+        b=el(a,'body',name=n)
+        el(b,'joint',name=n+'_pitch',axis='0 1 0',range='-.75 .75',damping='.006',armature='.00003')
+        el(b,'geom',type='cylinder',size='.01415 .016',mass='.0375',rgba='.9 .5 .15 1')
+        el(b,'geom',type='box',pos='0 0 -.012',size='.02 .022 .005',mass='.025')
+        el(b,'geom',type='cylinder',pos='0 0 .025',size='.06223 .0008',mass='.004',rgba='.2 .7 .9 .4',contype=0,conaffinity=0)
+        el(b,'site',name=n+'_thrust',size='.003')
+        for tag,gear in [('force','0 0 1 0 0 0'),('reaction',f'0 0 0 0 0 {sign}')]:el(act,'motor',name=n+'_'+tag,site=n+'_thrust',gear=gear)
+        for axis in ['roll','pitch']:el(act,'position',name=n+'_'+axis+'_servo',joint=n+'_'+axis,kp='2',kv='.06',ctrlrange='-.75 .75',forcerange='-.4 .4')
+    def drives(parent,side):
+        for j in range(2):
+            for k,axis in enumerate(['x','y']):
+                n=f'{side}_spool_{j}_{axis}';spools.append(n)
+                b=el(parent,'body',name=n+'_body',pos=f'{(j-.5)*.03+(-.035 if side=='left' else .035 if side=='middle' else 0)} {(k-.5)*.032} .035')
+                el(b,'joint',name=n,axis='0 0 1',limited='false',damping='.003',armature='.0001')
+                el(b,'geom',type='cylinder',size='.012 .014',mass='.035',rgba='.7 .5 .2 1');el(act,'motor',name=n+'_motor',joint=n)
+    def holes(b,side,i,z):
+        for axis in ['x','y']:
+            for sign,label in [(1,'plus'),(-1,'minus')]:
+                x,y=(0,sign*.012) if axis=='x' else (-sign*.012,0)
+                el(b,'site',name=f'{side}_{axis}_{label}_{i}',pos=f'{x} {y} {z}',size='.0007')
+    L=.64/18
+    def trunk(parent,side,sign):
+        base=el(parent,'body',name=side+'_base',quat=f'.7071067812 0 {-sign*.7071067812} 0')
+        holes(base,side,0,0);b=base
+        for i in range(1,7):
+            b=el(b,'body',name=f'{side}_diskbody_{i}',pos='0 0 0' if i==1 else f'0 0 {-L}')
+            for axis,vec in [('x','1 0 0'),('y','0 1 0')]:
+                n=f'{side}_bend_{i}_{axis}';shapes.append(n)
+                el(b,'joint',name=n,axis=vec,range='-.24 .24',stiffness='2',damping='3',armature='.00002')
+            el(b,'geom',name=f'{side}_rod_{i}',type='capsule',fromto=f'0 0 0 0 0 {-L}',size='.002',mass='.002',rgba='.5 .35 .7 1')
+            el(b,'geom',name=f'{side}_disk_{i}',type='cylinder',pos=f'0 0 {-L}',size='.019 .002',mass='.006',rgba='.2 .65 .7 1')
+            holes(b,side,i,-L)
+        for j,end in enumerate([3,6]):
+            for axis in ['x','y']:
+                for label in ['plus','minus']:
+                    n=f'{side}_cable_{j}_{axis}_{label}';cables.append(n)
+                    t=el(tend,'spatial',name=n,width='.0005',rgba='.95 .6 .15 1')
+                    for i in range(end+1):el(t,'site',site=f'{side}_{axis}_{label}_{i}')
+                    el(act,'motor',name=n+'_pull',tendon=n,ctrlrange='-80 0')
+        tip=el(b,'body',name=side+'_tip',pos=f'0 0 {-L}',quat=f'.7071067812 0 {sign*.7071067812} 0')
+        el(tip,'geom',type='sphere',size='.008',mass='.005')
+        sensor(tip,side+'_imu');return tip
+    # Outward left branch, middle bridge, outward right branch.
+    drives(root,'left');trunk(root,'left',-1)
+    drives(root,'middle');station=trunk(root,'middle',1)
+    el(station,'geom',type='box',pos='0 0 -.055',size='.045 .028 .022',mass='.12',rgba='.15 .2 .25 1')
+    el(station,'geom',type='box',pos='0 0 -.02',size='.04 .025 .008',mass='.035')
+    drives(station,'right');trunk(station,'right',1)
+    rotor(root,'rotor_a',1);rotor(station,'rotor_b',-1)
+    E.indent(m);atomic_write(ROOT/'compact.xml',E.tostring(m,encoding='unicode'))
+    info=dict(model_path=str(ROOT/'compact.xml'),design='compact',rotors=rotors,shape_joints=shapes,spools=spools,cables=cables,motor_torque_limit=.35,tendon_preload_N=12.,segment_length_m=.64/3)
+    atomic_write(ROOT/'compact_info.json',json.dumps(info,indent=2));return info
+if __name__=='__main__':build()
