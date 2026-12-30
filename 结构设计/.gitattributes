@@ -1,3 +1,4 @@
 *.SLDASM binary
 *.SLDPRT binary
 *.stl binary
+*.step binary
